@@ -1,0 +1,11 @@
+{
+  "_comment": "Device policy. Single source of truth for the firmware (via host/gen_policy_header.py) and the host oracle. Re-run gen_policy_header.py and re-flash after editing.",
+  "chain_id": 11155111,
+  "allowlist": [
+    "0x73EA1B10Ff865Ad76b82c25c5a7e71461177528F",
+    "0xFDb8990518A88D02d8F6F0581D10806Ffef8f51b",
+    "0xC23A4BC69168038169b966dc95640332c17e822a"
+  ],
+  "max_value_wei": "100000000000000000",
+  "max_fee_wei": null
+}

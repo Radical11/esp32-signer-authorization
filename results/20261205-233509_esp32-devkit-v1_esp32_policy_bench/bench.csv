@@ -1,0 +1,41 @@
+board,env,policy_enabled,case_id,description,len,n,status,reason,phase,cyc_min,cyc_med,cyc_mean,cyc_p95,cyc_max,us_min,us_med,us_mean,us_p95,us_max,wall_us_med,stack_peak,stack_size,heap_free,heap_min_free,cpu_mhz
+esp32-devkit-v1,esp32_policy,True,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,parse,14592,15555,15174.6,15738,18408,60.8,64.81,63.23,65.58,76.7,24524,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,policy,4577,4578,4652.7,4593,10311,19.07,19.07,19.39,19.14,42.96,24524,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,hash,45543,48342,47783.3,50256,55971,189.76,201.43,199.1,209.4,233.21,24524,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,sign,5814627,5818065,5819163.7,5820318,6022732,24227.61,24241.94,24246.52,24251.33,25094.72,24524,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,total,5880279,5885706,5886774.3,5889360,6096994,24501.16,24523.78,24528.23,24539.0,25404.14,24524,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,parse,17454,18417,18104.2,19395,20337,72.72,76.74,75.43,80.81,84.74,24542,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,policy,5688,5688,5737.9,5703,14286,23.7,23.7,23.91,23.76,59.52,24542,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,hash,46452,47418,47503.6,49332,78312,193.55,197.57,197.93,205.55,326.3,24542,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,sign,5814630,5818864,5820000.1,5822022,6026619,24227.62,24245.27,24250.0,24258.42,25110.91,24542,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,total,5884245,5890119,5891345.8,5893908,6139554,24517.69,24542.16,24547.27,24557.95,25581.47,24542,1680,16384,266284,243988,240
+esp32-devkit-v1,esp32_policy,True,D-chain-mainnet,rejected at first policy check,49,200,REJECTED_POLICY,CHAIN_ID,parse,1241,1242,1355.9,1242,22071,5.17,5.17,5.65,5.17,91.96,6,624,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-chain-mainnet,rejected at first policy check,49,200,REJECTED_POLICY,CHAIN_ID,policy,276,276,317.4,291,7941,1.15,1.15,1.32,1.21,33.09,6,624,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-chain-mainnet,rejected at first policy check,49,200,REJECTED_POLICY,CHAIN_ID,hash,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,6,624,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-chain-mainnet,rejected at first policy check,49,200,REJECTED_POLICY,CHAIN_ID,sign,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,6,624,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-chain-mainnet,rejected at first policy check,49,200,REJECTED_POLICY,CHAIN_ID,total,1518,1518,1673.3,1533,30012,6.33,6.33,6.97,6.39,125.05,6,624,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-value-max-plus-1,rejected at last policy check,53,200,REJECTED_POLICY,VALUE_EXCEEDS_MAX,parse,1257,1257,1324.0,1257,14592,5.24,5.24,5.52,5.24,60.8,9,608,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-value-max-plus-1,rejected at last policy check,53,200,REJECTED_POLICY,VALUE_EXCEEDS_MAX,policy,951,951,1018.8,951,10458,3.96,3.96,4.25,3.96,43.58,9,608,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-value-max-plus-1,rejected at last policy check,53,200,REJECTED_POLICY,VALUE_EXCEEDS_MAX,hash,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,9,608,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-value-max-plus-1,rejected at last policy check,53,200,REJECTED_POLICY,VALUE_EXCEEDS_MAX,sign,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,9,608,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,D-value-max-plus-1,rejected at last policy check,53,200,REJECTED_POLICY,VALUE_EXCEEDS_MAX,total,2208,2208,2342.8,2208,25050,9.2,9.2,9.76,9.2,104.38,9,608,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-truncated-minus-1,malformed: outer list,51,200,MALFORMED,TRUNCATED,parse,255,255,303.9,270,9813,1.06,1.06,1.27,1.12,40.89,1,480,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-truncated-minus-1,malformed: outer list,51,200,MALFORMED,TRUNCATED,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,1,480,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-truncated-minus-1,malformed: outer list,51,200,MALFORMED,TRUNCATED,hash,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,1,480,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-truncated-minus-1,malformed: outer list,51,200,MALFORMED,TRUNCATED,sign,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,1,480,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-truncated-minus-1,malformed: outer list,51,200,MALFORMED,TRUNCATED,total,255,255,303.9,270,9813,1.06,1.06,1.27,1.12,40.89,1,480,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-acl-is-string,malformed: last field,52,200,MALFORMED,EXPECTED_LIST,parse,1107,1107,1169.4,1116,11592,4.61,4.61,4.87,4.65,48.3,5,720,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-acl-is-string,malformed: last field,52,200,MALFORMED,EXPECTED_LIST,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,5,720,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-acl-is-string,malformed: last field,52,200,MALFORMED,EXPECTED_LIST,hash,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,5,720,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-acl-is-string,malformed: last field,52,200,MALFORMED,EXPECTED_LIST,sign,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,5,720,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,M-acl-is-string,malformed: last field,52,200,MALFORMED,EXPECTED_LIST,total,1107,1107,1169.4,1116,11592,4.61,4.61,4.87,4.65,48.3,5,720,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-erc20-transfer,unsupported: calldata,115,200,UNSUPPORTED,HAS_DATA,parse,1222,1224,1310.6,1239,16461,5.09,5.1,5.46,5.16,68.59,5,768,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-erc20-transfer,unsupported: calldata,115,200,UNSUPPORTED,HAS_DATA,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,5,768,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-erc20-transfer,unsupported: calldata,115,200,UNSUPPORTED,HAS_DATA,hash,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,5,768,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-erc20-transfer,unsupported: calldata,115,200,UNSUPPORTED,HAS_DATA,sign,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,5,768,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-erc20-transfer,unsupported: calldata,115,200,UNSUPPORTED,HAS_DATA,total,1222,1224,1310.6,1239,16461,5.09,5.1,5.46,5.16,68.59,5,768,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-legacy-eip155,unsupported: type byte,47,200,UNSUPPORTED,TX_TYPE,parse,195,195,215.2,210,4038,0.81,0.81,0.9,0.88,16.82,1,528,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-legacy-eip155,unsupported: type byte,47,200,UNSUPPORTED,TX_TYPE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,1,528,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-legacy-eip155,unsupported: type byte,47,200,UNSUPPORTED,TX_TYPE,hash,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,1,528,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-legacy-eip155,unsupported: type byte,47,200,UNSUPPORTED,TX_TYPE,sign,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,1,528,16384,266240,243172,240
+esp32-devkit-v1,esp32_policy,True,U-legacy-eip155,unsupported: type byte,47,200,UNSUPPORTED,TX_TYPE,total,195,195,215.2,210,4038,0.81,0.81,0.9,0.88,16.82,1,528,16384,266240,243172,240

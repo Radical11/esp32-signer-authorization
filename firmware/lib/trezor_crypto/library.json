@@ -1,0 +1,13 @@
+{
+  "name": "trezor_crypto",
+  "version": "2.13.1",
+  "description": "Vendored subset of trezor-crypto (secp256k1 ECDSA, Keccak-256)",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src",
+    "flags": ["-Wno-unused-function", "-Wno-unused-variable"]
+  }
+}

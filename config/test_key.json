@@ -1,0 +1,6 @@
+{
+  "WARNING": "PUBLIC TEST KEY. It is committed to the repository on purpose so results are reproducible. Never send real funds to its address on any network.",
+  "derivation": "keccak256(\"BACSE291 IDP TEST KEY - PUBLIC - NEVER SEND REAL FUNDS\")",
+  "private_key": "0xf21bb9d8d606802932251e81b824a3d085df5776d5d2ba1e499247aceea43e6b",
+  "address": "0xB81eDd8aae0dbCAd14678014fA26DA6FA56353fA"
+}

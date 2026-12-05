@@ -1,0 +1,10 @@
+Source:  https://github.com/trezor/trezor-firmware  (directory: crypto/)
+Tag:     core/v2.13.1
+Commit:  4289e23b317e98ab6a5e8237723e0cd57f44934c
+License: MIT (see LICENSE)
+
+Vendored subset: only the files needed for secp256k1 ECDSA signing
+(RFC6979, low-s), Keccak-256, and their compile-time dependencies.
+No source file was modified. Platform glue lives in firmware/src/esp_rand.c
+(random_buffer via esp_fill_random). Build options are set globally in
+firmware/platformio.ini (USE_PRECOMPUTED_CP=1, USE_KECCAK=1, USE_RFC6979=1).

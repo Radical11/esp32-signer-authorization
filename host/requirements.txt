@@ -1,0 +1,12 @@
+# Host tooling (Python 3.11+). Install into the project venv:
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r host/requirements.txt
+platformio>=6.1
+pyserial>=3.5
+eth-account>=0.13
+eth-keys>=0.5
+eth-utils>=5
+eth-hash[pycryptodome]>=0.7
+rlp>=4
+pytest>=8
+matplotlib>=3.8

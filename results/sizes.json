@@ -1,0 +1,1178 @@
+{
+  "esp32_signonly": {
+    "flash": 353077,
+    "static_ram": 25732,
+    "sections": {
+      ".rtc.text": 0,
+      ".rtc.dummy": 0,
+      ".rtc.force_fast": 0,
+      ".rtc_noinit": 16,
+      ".rtc.force_slow": 0,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 57607,
+      ".dram0.data": 16604,
+      ".ext_ram_noinit": 0,
+      ".noinit": 0,
+      ".ext_ram.bss": 0,
+      ".dram0.bss": 9128,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 109604,
+      ".flash.rodata_noload": 0,
+      ".flash.text": 167979,
+      ".iram0.text_end": 1,
+      ".iram0.data": 0,
+      ".iram0.bss": 0,
+      ".dram0.heap_start": 0,
+      ".xt.prop": 175548,
+      ".xt.lit": 5208,
+      ".xtensa.info": 56,
+      ".comment": 166,
+      ".xt.lit._ZN8TFT_eSPID5Ev": 0,
+      ".xt.lit._ZN8TFT_eSPI13end_nin_writeEv": 0,
+      ".xt.prop._ZN8TFT_eSPID5Ev": 0,
+      ".xt.prop._ZN8TFT_eSPI13end_nin_writeEv": 48,
+      ".xt.prop._ZN5Print17availableForWriteEv": 36,
+      ".xt.prop._ZN5Print5flushEv": 36,
+      ".xt.prop._ZN8TFT_eSPID2Ev": 36,
+      ".xt.prop._ZN8TFT_eSPID0Ev": 36,
+      ".xt.prop._ZTV8TFT_eSPI": 12,
+      ".xt.prop._ZN14HardwareSerial9readBytesEPcj": 36,
+      ".xt.prop._ZNSt14_Function_baseD2Ev": 36,
+      ".xt.prop._ZTV14HardwareSerial": 12,
+      ".xt.lit._ZN5Print5writeEPKc": 0,
+      ".xt.prop._ZN5Print5writeEPKc": 48,
+      ".xt.lit._ZN6String4initEv": 0,
+      ".xt.prop._ZN6String4initEv": 36,
+      ".xt.prop._ZNK6String3lenEv": 60,
+      ".xt.prop._ZN6String6setLenEi": 72,
+      ".xt.lit._ZN3nvs4Lock4initEv": 0,
+      ".xt.prop._ZN3nvs4Lock4initEv": 72,
+      ".xt.lit._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 108,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE9push_backEPS2_": 60,
+      ".xt.lit._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD2Ev": 36,
+      ".xt.prop._ZN3nvs12NVSPartitionD0Ev": 36,
+      ".xt.prop._ZTVN3nvs12NVSPartitionE": 12,
+      ".xt.lit._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD2Ev": 36,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD0Ev": 36,
+      ".xt.prop._ZN14intrusive_listIN3nvs12NVSPartitionEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTVN3nvs19NVSPartitionManagerE": 12,
+      ".xt.prop._ZN14intrusive_listIN3nvs8HashList13HashListBlockEE5eraseENS3_8iteratorE": 84,
+      ".xt.lit._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs20isVariableLengthTypeENS_8ItemTypeE": 48,
+      ".xt.prop._ZN3nvs4ItemC2EhNS_8ItemTypeEhPKch": 60,
+      ".xt.prop._ZNK19CompressedEnumTableIN3nvs4Page10EntryStateELj2ELj126EE3getEjPS2_": 48,
+      ".xt.lit._ZN14intrusive_listIN3nvs4PageEE5clearEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5clearEv": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE9push_backEPS1_": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTISt9exception": 12,
+      ".xt.prop._ZTISt9bad_alloc": 12,
+      ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
+      ".xt.prop._ZTISt17bad_function_call": 12,
+      ".xt.prop._ZTVSt17bad_function_call": 12,
+      ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
+      ".xt.lit._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv": 8,
+      ".xt.lit._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv": 8,
+      ".xt.lit._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev": 8,
+      ".xt.lit._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev": 8,
+      ".xt.lit._ZN9__gnu_cxx7__mutex4lockEv": 8,
+      ".xt.lit._ZN9__gnu_cxx13__scoped_lockD5Ev": 8,
+      ".xt.prop._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv": 48,
+      ".xt.prop._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv": 48,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx7__mutex4lockEv": 48,
+      ".xt.prop._ZN9__gnu_cxx13__scoped_lockD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD2Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD2Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD0Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD0Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx13__scoped_lockD2Ev": 72,
+      ".xt.prop._ZTIN9__gnu_cxx24__concurrence_lock_errorE": 12,
+      ".xt.prop._ZTIN9__gnu_cxx26__concurrence_unlock_errorE": 12,
+      ".xt.prop._ZTVN9__gnu_cxx24__concurrence_lock_errorE": 12,
+      ".xt.prop._ZTVN9__gnu_cxx26__concurrence_unlock_errorE": 12,
+      ".debug_frame": 79032,
+      ".debug_info": 3660682,
+      ".debug_abbrev": 302988,
+      ".debug_loc": 619310,
+      ".debug_aranges": 31040,
+      ".debug_ranges": 80872,
+      ".debug_line": 1490511,
+      ".debug_str": 293413
+    },
+    "bin_bytes": 353184,
+    "breakdown": {
+      "groups": {
+        "esp-idf/other": {
+          "flash": 255057,
+          "ram": 21002
+        },
+        "TFT_eSPI": {
+          "flash": 21190,
+          "ram": 52
+        },
+        "arduino_core": {
+          "flash": 20454,
+          "ram": 472
+        },
+        "app_src": {
+          "flash": 5638,
+          "ram": 4134
+        },
+        "trezor_crypto": {
+          "flash": 46518,
+          "ram": 0
+        },
+        "signer_core": {
+          "flash": 1737,
+          "ram": 0
+        }
+      },
+      "objects": {
+        "app_src:display.cpp.o": {
+          "flash": 2025,
+          "ram": 233
+        },
+        "app_src:main.cpp.o": {
+          "flash": 3534,
+          "ram": 3901
+        },
+        "trezor_crypto:sha3.c.o": {
+          "flash": 2521,
+          "ram": 0
+        },
+        "signer_core:sc_types.c.o": {
+          "flash": 878,
+          "ram": 0
+        },
+        "trezor_crypto:ecdsa.c.o": {
+          "flash": 2078,
+          "ram": 0
+        },
+        "trezor_crypto:rfc6979.c.o": {
+          "flash": 330,
+          "ram": 0
+        },
+        "trezor_crypto:secp256k1.c.o": {
+          "flash": 37084,
+          "ram": 0
+        },
+        "trezor_crypto:sha2.c.o": {
+          "flash": 1301,
+          "ram": 0
+        },
+        "trezor_crypto:bignum.c.o": {
+          "flash": 2533,
+          "ram": 0
+        },
+        "app_src:approval.cpp.o": {
+          "flash": 79,
+          "ram": 0
+        },
+        "signer_core:pipeline.c.o": {
+          "flash": 374,
+          "ram": 0
+        },
+        "signer_core:u256.c.o": {
+          "flash": 470,
+          "ram": 0
+        },
+        "trezor_crypto:hmac_drbg.c.o": {
+          "flash": 656,
+          "ram": 0
+        },
+        "trezor_crypto:memzero.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "signer_core:sc_rand_esp.c.o": {
+          "flash": 15,
+          "ram": 0
+        }
+      }
+    }
+  },
+  "esp32_policy": {
+    "flash": 355033,
+    "static_ram": 25732,
+    "sections": {
+      ".rtc.text": 0,
+      ".rtc.dummy": 0,
+      ".rtc.force_fast": 0,
+      ".rtc_noinit": 16,
+      ".rtc.force_slow": 0,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 57999,
+      ".dram0.data": 16604,
+      ".ext_ram_noinit": 0,
+      ".noinit": 0,
+      ".ext_ram.bss": 0,
+      ".dram0.bss": 9128,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 109780,
+      ".flash.rodata_noload": 0,
+      ".flash.text": 169367,
+      ".iram0.text_end": 1,
+      ".iram0.data": 0,
+      ".iram0.bss": 0,
+      ".dram0.heap_start": 0,
+      ".xt.prop": 176736,
+      ".xt.lit": 5248,
+      ".xtensa.info": 56,
+      ".comment": 166,
+      ".xt.lit._ZN8TFT_eSPID5Ev": 0,
+      ".xt.lit._ZN8TFT_eSPI13end_nin_writeEv": 0,
+      ".xt.prop._ZN8TFT_eSPID5Ev": 0,
+      ".xt.prop._ZN8TFT_eSPI13end_nin_writeEv": 48,
+      ".xt.prop._ZN5Print17availableForWriteEv": 36,
+      ".xt.prop._ZN5Print5flushEv": 36,
+      ".xt.prop._ZN8TFT_eSPID2Ev": 36,
+      ".xt.prop._ZN8TFT_eSPID0Ev": 36,
+      ".xt.prop._ZTV8TFT_eSPI": 12,
+      ".xt.prop._ZN14HardwareSerial9readBytesEPcj": 36,
+      ".xt.prop._ZNSt14_Function_baseD2Ev": 36,
+      ".xt.prop._ZTV14HardwareSerial": 12,
+      ".xt.lit._ZN5Print5writeEPKc": 0,
+      ".xt.prop._ZN5Print5writeEPKc": 48,
+      ".xt.lit._ZN6String4initEv": 0,
+      ".xt.prop._ZN6String4initEv": 36,
+      ".xt.prop._ZNK6String3lenEv": 60,
+      ".xt.prop._ZN6String6setLenEi": 72,
+      ".xt.lit._ZN3nvs4Lock4initEv": 0,
+      ".xt.prop._ZN3nvs4Lock4initEv": 72,
+      ".xt.lit._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 108,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE9push_backEPS2_": 60,
+      ".xt.lit._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD2Ev": 36,
+      ".xt.prop._ZN3nvs12NVSPartitionD0Ev": 36,
+      ".xt.prop._ZTVN3nvs12NVSPartitionE": 12,
+      ".xt.lit._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD2Ev": 36,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD0Ev": 36,
+      ".xt.prop._ZN14intrusive_listIN3nvs12NVSPartitionEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTVN3nvs19NVSPartitionManagerE": 12,
+      ".xt.prop._ZN14intrusive_listIN3nvs8HashList13HashListBlockEE5eraseENS3_8iteratorE": 84,
+      ".xt.lit._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs20isVariableLengthTypeENS_8ItemTypeE": 48,
+      ".xt.prop._ZN3nvs4ItemC2EhNS_8ItemTypeEhPKch": 60,
+      ".xt.prop._ZNK19CompressedEnumTableIN3nvs4Page10EntryStateELj2ELj126EE3getEjPS2_": 48,
+      ".xt.lit._ZN14intrusive_listIN3nvs4PageEE5clearEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5clearEv": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE9push_backEPS1_": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTISt9exception": 12,
+      ".xt.prop._ZTISt9bad_alloc": 12,
+      ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
+      ".xt.prop._ZTISt17bad_function_call": 12,
+      ".xt.prop._ZTVSt17bad_function_call": 12,
+      ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
+      ".xt.lit._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv": 8,
+      ".xt.lit._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv": 8,
+      ".xt.lit._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev": 8,
+      ".xt.lit._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev": 8,
+      ".xt.lit._ZN9__gnu_cxx7__mutex4lockEv": 8,
+      ".xt.lit._ZN9__gnu_cxx13__scoped_lockD5Ev": 8,
+      ".xt.prop._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv": 48,
+      ".xt.prop._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv": 48,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx7__mutex4lockEv": 48,
+      ".xt.prop._ZN9__gnu_cxx13__scoped_lockD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD2Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD2Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD0Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD0Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx13__scoped_lockD2Ev": 72,
+      ".xt.prop._ZTIN9__gnu_cxx24__concurrence_lock_errorE": 12,
+      ".xt.prop._ZTIN9__gnu_cxx26__concurrence_unlock_errorE": 12,
+      ".xt.prop._ZTVN9__gnu_cxx24__concurrence_lock_errorE": 12,
+      ".xt.prop._ZTVN9__gnu_cxx26__concurrence_unlock_errorE": 12,
+      ".debug_frame": 79200,
+      ".debug_info": 3668769,
+      ".debug_abbrev": 304680,
+      ".debug_loc": 621350,
+      ".debug_aranges": 31152,
+      ".debug_ranges": 81192,
+      ".debug_line": 1495805,
+      ".debug_str": 293671
+    },
+    "bin_bytes": 355136,
+    "breakdown": {
+      "groups": {
+        "esp-idf/other": {
+          "flash": 255510,
+          "ram": 21002
+        },
+        "TFT_eSPI": {
+          "flash": 21188,
+          "ram": 52
+        },
+        "arduino_core": {
+          "flash": 20454,
+          "ram": 472
+        },
+        "app_src": {
+          "flash": 5975,
+          "ram": 4134
+        },
+        "trezor_crypto": {
+          "flash": 46518,
+          "ram": 0
+        },
+        "signer_core": {
+          "flash": 2895,
+          "ram": 0
+        }
+      },
+      "objects": {
+        "app_src:display.cpp.o": {
+          "flash": 2025,
+          "ram": 233
+        },
+        "app_src:main.cpp.o": {
+          "flash": 3871,
+          "ram": 3901
+        },
+        "trezor_crypto:sha3.c.o": {
+          "flash": 2521,
+          "ram": 0
+        },
+        "signer_core:sc_types.c.o": {
+          "flash": 878,
+          "ram": 0
+        },
+        "trezor_crypto:ecdsa.c.o": {
+          "flash": 2078,
+          "ram": 0
+        },
+        "trezor_crypto:rfc6979.c.o": {
+          "flash": 330,
+          "ram": 0
+        },
+        "trezor_crypto:secp256k1.c.o": {
+          "flash": 37084,
+          "ram": 0
+        },
+        "trezor_crypto:sha2.c.o": {
+          "flash": 1301,
+          "ram": 0
+        },
+        "trezor_crypto:bignum.c.o": {
+          "flash": 2533,
+          "ram": 0
+        },
+        "app_src:approval.cpp.o": {
+          "flash": 79,
+          "ram": 0
+        },
+        "signer_core:pipeline.c.o": {
+          "flash": 458,
+          "ram": 0
+        },
+        "signer_core:u256.c.o": {
+          "flash": 724,
+          "ram": 0
+        },
+        "trezor_crypto:hmac_drbg.c.o": {
+          "flash": 656,
+          "ram": 0
+        },
+        "trezor_crypto:memzero.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "signer_core:policy.c.o": {
+          "flash": 115,
+          "ram": 0
+        },
+        "signer_core:tx1559.c.o": {
+          "flash": 397,
+          "ram": 0
+        },
+        "signer_core:rlp.c.o": {
+          "flash": 308,
+          "ram": 0
+        },
+        "signer_core:sc_rand_esp.c.o": {
+          "flash": 15,
+          "ram": 0
+        }
+      }
+    }
+  },
+  "esp32_approval": {
+    "flash": 356061,
+    "static_ram": 25732,
+    "sections": {
+      ".rtc.text": 0,
+      ".rtc.dummy": 0,
+      ".rtc.force_fast": 0,
+      ".rtc_noinit": 16,
+      ".rtc.force_slow": 0,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 57999,
+      ".dram0.data": 16604,
+      ".ext_ram_noinit": 0,
+      ".noinit": 0,
+      ".ext_ram.bss": 0,
+      ".dram0.bss": 9128,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 109876,
+      ".flash.rodata_noload": 0,
+      ".flash.text": 170299,
+      ".iram0.text_end": 1,
+      ".iram0.data": 0,
+      ".iram0.bss": 0,
+      ".dram0.heap_start": 0,
+      ".xt.prop": 177144,
+      ".xt.lit": 5272,
+      ".xtensa.info": 56,
+      ".comment": 166,
+      ".xt.lit._ZN8TFT_eSPID5Ev": 0,
+      ".xt.lit._ZN8TFT_eSPI13end_nin_writeEv": 0,
+      ".xt.prop._ZN8TFT_eSPID5Ev": 0,
+      ".xt.prop._ZN8TFT_eSPI13end_nin_writeEv": 48,
+      ".xt.prop._ZN5Print17availableForWriteEv": 36,
+      ".xt.prop._ZN5Print5flushEv": 36,
+      ".xt.prop._ZN8TFT_eSPID2Ev": 36,
+      ".xt.prop._ZN8TFT_eSPID0Ev": 36,
+      ".xt.prop._ZTV8TFT_eSPI": 12,
+      ".xt.prop._ZN14HardwareSerial9readBytesEPcj": 36,
+      ".xt.prop._ZNSt14_Function_baseD2Ev": 36,
+      ".xt.prop._ZTV14HardwareSerial": 12,
+      ".xt.lit._ZN5Print5writeEPKc": 0,
+      ".xt.prop._ZN5Print5writeEPKc": 48,
+      ".xt.lit._ZN6String4initEv": 0,
+      ".xt.prop._ZN6String4initEv": 36,
+      ".xt.prop._ZNK6String3lenEv": 60,
+      ".xt.prop._ZN6String6setLenEi": 72,
+      ".xt.lit._ZN3nvs4Lock4initEv": 0,
+      ".xt.prop._ZN3nvs4Lock4initEv": 72,
+      ".xt.lit._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 108,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE9push_backEPS2_": 60,
+      ".xt.lit._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD2Ev": 36,
+      ".xt.prop._ZN3nvs12NVSPartitionD0Ev": 36,
+      ".xt.prop._ZTVN3nvs12NVSPartitionE": 12,
+      ".xt.lit._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD2Ev": 36,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD0Ev": 36,
+      ".xt.prop._ZN14intrusive_listIN3nvs12NVSPartitionEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTVN3nvs19NVSPartitionManagerE": 12,
+      ".xt.prop._ZN14intrusive_listIN3nvs8HashList13HashListBlockEE5eraseENS3_8iteratorE": 84,
+      ".xt.lit._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs20isVariableLengthTypeENS_8ItemTypeE": 48,
+      ".xt.prop._ZN3nvs4ItemC2EhNS_8ItemTypeEhPKch": 60,
+      ".xt.prop._ZNK19CompressedEnumTableIN3nvs4Page10EntryStateELj2ELj126EE3getEjPS2_": 48,
+      ".xt.lit._ZN14intrusive_listIN3nvs4PageEE5clearEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5clearEv": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE9push_backEPS1_": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTISt9exception": 12,
+      ".xt.prop._ZTISt9bad_alloc": 12,
+      ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
+      ".xt.prop._ZTISt17bad_function_call": 12,
+      ".xt.prop._ZTVSt17bad_function_call": 12,
+      ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
+      ".xt.lit._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv": 8,
+      ".xt.lit._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv": 8,
+      ".xt.lit._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev": 8,
+      ".xt.lit._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev": 8,
+      ".xt.lit._ZN9__gnu_cxx7__mutex4lockEv": 8,
+      ".xt.lit._ZN9__gnu_cxx13__scoped_lockD5Ev": 8,
+      ".xt.prop._ZNK9__gnu_cxx24__concurrence_lock_error4whatEv": 48,
+      ".xt.prop._ZNK9__gnu_cxx26__concurrence_unlock_error4whatEv": 48,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx7__mutex4lockEv": 48,
+      ".xt.prop._ZN9__gnu_cxx13__scoped_lockD5Ev": 12,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD2Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD2Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx24__concurrence_lock_errorD0Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx26__concurrence_unlock_errorD0Ev": 36,
+      ".xt.prop._ZN9__gnu_cxx13__scoped_lockD2Ev": 72,
+      ".xt.prop._ZTIN9__gnu_cxx24__concurrence_lock_errorE": 12,
+      ".xt.prop._ZTIN9__gnu_cxx26__concurrence_unlock_errorE": 12,
+      ".xt.prop._ZTVN9__gnu_cxx24__concurrence_lock_errorE": 12,
+      ".xt.prop._ZTVN9__gnu_cxx26__concurrence_unlock_errorE": 12,
+      ".debug_frame": 79200,
+      ".debug_info": 3668773,
+      ".debug_abbrev": 304680,
+      ".debug_loc": 621336,
+      ".debug_aranges": 31152,
+      ".debug_ranges": 81168,
+      ".debug_line": 1495837,
+      ".debug_str": 293673
+    },
+    "bin_bytes": 356176,
+    "breakdown": {
+      "groups": {
+        "esp-idf/other": {
+          "flash": 255617,
+          "ram": 21002
+        },
+        "TFT_eSPI": {
+          "flash": 21190,
+          "ram": 52
+        },
+        "arduino_core": {
+          "flash": 20463,
+          "ram": 472
+        },
+        "app_src": {
+          "flash": 6874,
+          "ram": 4134
+        },
+        "trezor_crypto": {
+          "flash": 46518,
+          "ram": 0
+        },
+        "signer_core": {
+          "flash": 2895,
+          "ram": 0
+        }
+      },
+      "objects": {
+        "app_src:display.cpp.o": {
+          "flash": 2755,
+          "ram": 233
+        },
+        "app_src:main.cpp.o": {
+          "flash": 3886,
+          "ram": 3901
+        },
+        "trezor_crypto:sha3.c.o": {
+          "flash": 2521,
+          "ram": 0
+        },
+        "signer_core:sc_types.c.o": {
+          "flash": 878,
+          "ram": 0
+        },
+        "trezor_crypto:ecdsa.c.o": {
+          "flash": 2078,
+          "ram": 0
+        },
+        "trezor_crypto:rfc6979.c.o": {
+          "flash": 330,
+          "ram": 0
+        },
+        "trezor_crypto:secp256k1.c.o": {
+          "flash": 37084,
+          "ram": 0
+        },
+        "trezor_crypto:sha2.c.o": {
+          "flash": 1301,
+          "ram": 0
+        },
+        "trezor_crypto:bignum.c.o": {
+          "flash": 2533,
+          "ram": 0
+        },
+        "app_src:approval.cpp.o": {
+          "flash": 233,
+          "ram": 0
+        },
+        "signer_core:pipeline.c.o": {
+          "flash": 458,
+          "ram": 0
+        },
+        "signer_core:u256.c.o": {
+          "flash": 724,
+          "ram": 0
+        },
+        "trezor_crypto:hmac_drbg.c.o": {
+          "flash": 656,
+          "ram": 0
+        },
+        "trezor_crypto:memzero.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "signer_core:policy.c.o": {
+          "flash": 115,
+          "ram": 0
+        },
+        "signer_core:tx1559.c.o": {
+          "flash": 397,
+          "ram": 0
+        },
+        "signer_core:rlp.c.o": {
+          "flash": 308,
+          "ram": 0
+        },
+        "signer_core:sc_rand_esp.c.o": {
+          "flash": 15,
+          "ram": 0
+        }
+      }
+    }
+  },
+  "s3_signonly": {
+    "flash": 345793,
+    "static_ram": 22896,
+    "sections": {
+      ".rtc.text": 0,
+      ".rtc.dummy": 0,
+      ".rtc.force_fast": 0,
+      ".rtc_noinit": 16,
+      ".rtc.force_slow": 0,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 56551,
+      ".dram0.dummy": 41196,
+      ".dram0.data": 13560,
+      ".noinit": 0,
+      ".dram0.bss": 9336,
+      ".flash.text": 167647,
+      ".flash_rodata_dummy": 196608,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 106752,
+      ".flash.rodata_noload": 0,
+      ".iram0.text_end": 0,
+      ".iram0.data": 1,
+      ".iram0.bss": 0,
+      ".dram0.heap_start": 0,
+      ".xt.prop": 173892,
+      ".xt.lit": 5664,
+      ".xtensa.info": 56,
+      ".comment": 140,
+      ".xt.lit._ZN8TFT_eSPID5Ev": 0,
+      ".xt.lit._ZN8TFT_eSPI13end_nin_writeEv": 0,
+      ".xt.prop._ZN8TFT_eSPID5Ev": 0,
+      ".xt.prop._ZN8TFT_eSPI13end_nin_writeEv": 48,
+      ".xt.prop._ZN5Print17availableForWriteEv": 36,
+      ".xt.prop._ZN5Print5flushEv": 36,
+      ".xt.prop._ZN8TFT_eSPID2Ev": 36,
+      ".xt.prop._ZN8TFT_eSPID0Ev": 36,
+      ".xt.prop._ZTV8TFT_eSPI": 12,
+      ".xt.prop._ZN6Stream9readBytesEPhj": 36,
+      ".xt.prop._ZTV5HWCDC": 12,
+      ".xt.lit._ZN5Print5writeEPKc": 0,
+      ".xt.prop._ZN5Print5writeEPKc": 48,
+      ".xt.lit._ZN6String4initEv": 0,
+      ".xt.prop._ZN6String4initEv": 36,
+      ".xt.prop._ZNK6String3lenEv": 60,
+      ".xt.prop._ZN6String6setLenEi": 72,
+      ".xt.lit._ZN3nvs4Lock4initEv": 0,
+      ".xt.prop._ZN3nvs4Lock4initEv": 72,
+      ".xt.lit._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 108,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE9push_backEPS2_": 60,
+      ".xt.lit._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD2Ev": 36,
+      ".xt.prop._ZN3nvs12NVSPartitionD0Ev": 36,
+      ".xt.prop._ZTVN3nvs12NVSPartitionE": 12,
+      ".xt.lit._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD2Ev": 36,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD0Ev": 36,
+      ".xt.prop._ZN14intrusive_listIN3nvs12NVSPartitionEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTVN3nvs19NVSPartitionManagerE": 12,
+      ".xt.prop._ZN14intrusive_listIN3nvs8HashList13HashListBlockEE5eraseENS3_8iteratorE": 84,
+      ".xt.lit._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs20isVariableLengthTypeENS_8ItemTypeE": 48,
+      ".xt.prop._ZN3nvs4ItemC2EhNS_8ItemTypeEhPKch": 60,
+      ".xt.prop._ZNK19CompressedEnumTableIN3nvs4Page10EntryStateELj2ELj126EE3getEjPS2_": 48,
+      ".xt.lit._ZN14intrusive_listIN3nvs4PageEE5clearEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5clearEv": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE9push_backEPS1_": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTISt9exception": 12,
+      ".xt.prop._ZTISt9bad_alloc": 12,
+      ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
+      ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
+      ".debug_frame": 81864,
+      ".debug_info": 4082344,
+      ".debug_abbrev": 308976,
+      ".debug_loc": 656776,
+      ".debug_aranges": 31760,
+      ".debug_ranges": 85136,
+      ".debug_line": 1551415,
+      ".debug_str": 352903
+    },
+    "bin_bytes": 345904,
+    "breakdown": {
+      "groups": {
+        "esp-idf/other": {
+          "flash": 250825,
+          "ram": 18090
+        },
+        "arduino_core": {
+          "flash": 16878,
+          "ram": 607
+        },
+        "app_src": {
+          "flash": 5768,
+          "ram": 4134
+        },
+        "TFT_eSPI": {
+          "flash": 21677,
+          "ram": 36
+        },
+        "trezor_crypto": {
+          "flash": 46706,
+          "ram": 0
+        },
+        "signer_core": {
+          "flash": 1776,
+          "ram": 0
+        }
+      },
+      "objects": {
+        "app_src:display.cpp.o": {
+          "flash": 2061,
+          "ram": 233
+        },
+        "app_src:main.cpp.o": {
+          "flash": 3628,
+          "ram": 3901
+        },
+        "trezor_crypto:sha3.c.o": {
+          "flash": 2549,
+          "ram": 0
+        },
+        "signer_core:pipeline.c.o": {
+          "flash": 389,
+          "ram": 0
+        },
+        "signer_core:sc_types.c.o": {
+          "flash": 878,
+          "ram": 0
+        },
+        "signer_core:u256.c.o": {
+          "flash": 494,
+          "ram": 0
+        },
+        "trezor_crypto:ecdsa.c.o": {
+          "flash": 2178,
+          "ram": 0
+        },
+        "trezor_crypto:rfc6979.c.o": {
+          "flash": 350,
+          "ram": 0
+        },
+        "trezor_crypto:sha2.c.o": {
+          "flash": 1305,
+          "ram": 0
+        },
+        "trezor_crypto:bignum.c.o": {
+          "flash": 2553,
+          "ram": 0
+        },
+        "trezor_crypto:hmac_drbg.c.o": {
+          "flash": 672,
+          "ram": 0
+        },
+        "app_src:approval.cpp.o": {
+          "flash": 79,
+          "ram": 0
+        },
+        "trezor_crypto:memzero.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "signer_core:sc_rand_esp.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "trezor_crypto:secp256k1.c.o": {
+          "flash": 37084,
+          "ram": 0
+        }
+      }
+    }
+  },
+  "s3_policy": {
+    "flash": 347305,
+    "static_ram": 22896,
+    "sections": {
+      ".rtc.text": 0,
+      ".rtc.dummy": 0,
+      ".rtc.force_fast": 0,
+      ".rtc_noinit": 16,
+      ".rtc.force_slow": 0,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 56551,
+      ".dram0.dummy": 41196,
+      ".dram0.data": 13560,
+      ".noinit": 0,
+      ".dram0.bss": 9336,
+      ".flash.text": 168983,
+      ".flash_rodata_dummy": 196608,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 106928,
+      ".flash.rodata_noload": 0,
+      ".iram0.text_end": 0,
+      ".iram0.data": 1,
+      ".iram0.bss": 0,
+      ".dram0.heap_start": 0,
+      ".xt.prop": 175032,
+      ".xt.lit": 5672,
+      ".xtensa.info": 56,
+      ".comment": 140,
+      ".xt.lit._ZN8TFT_eSPID5Ev": 0,
+      ".xt.lit._ZN8TFT_eSPI13end_nin_writeEv": 0,
+      ".xt.prop._ZN8TFT_eSPID5Ev": 0,
+      ".xt.prop._ZN8TFT_eSPI13end_nin_writeEv": 48,
+      ".xt.prop._ZN5Print17availableForWriteEv": 36,
+      ".xt.prop._ZN5Print5flushEv": 36,
+      ".xt.prop._ZN8TFT_eSPID2Ev": 36,
+      ".xt.prop._ZN8TFT_eSPID0Ev": 36,
+      ".xt.prop._ZTV8TFT_eSPI": 12,
+      ".xt.prop._ZN6Stream9readBytesEPhj": 36,
+      ".xt.prop._ZTV5HWCDC": 12,
+      ".xt.lit._ZN5Print5writeEPKc": 0,
+      ".xt.prop._ZN5Print5writeEPKc": 48,
+      ".xt.lit._ZN6String4initEv": 0,
+      ".xt.prop._ZN6String4initEv": 36,
+      ".xt.prop._ZNK6String3lenEv": 60,
+      ".xt.prop._ZN6String6setLenEi": 72,
+      ".xt.lit._ZN3nvs4Lock4initEv": 0,
+      ".xt.prop._ZN3nvs4Lock4initEv": 72,
+      ".xt.lit._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 108,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE9push_backEPS2_": 60,
+      ".xt.lit._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD2Ev": 36,
+      ".xt.prop._ZN3nvs12NVSPartitionD0Ev": 36,
+      ".xt.prop._ZTVN3nvs12NVSPartitionE": 12,
+      ".xt.lit._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD2Ev": 36,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD0Ev": 36,
+      ".xt.prop._ZN14intrusive_listIN3nvs12NVSPartitionEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTVN3nvs19NVSPartitionManagerE": 12,
+      ".xt.prop._ZN14intrusive_listIN3nvs8HashList13HashListBlockEE5eraseENS3_8iteratorE": 84,
+      ".xt.lit._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs20isVariableLengthTypeENS_8ItemTypeE": 48,
+      ".xt.prop._ZN3nvs4ItemC2EhNS_8ItemTypeEhPKch": 60,
+      ".xt.prop._ZNK19CompressedEnumTableIN3nvs4Page10EntryStateELj2ELj126EE3getEjPS2_": 48,
+      ".xt.lit._ZN14intrusive_listIN3nvs4PageEE5clearEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5clearEv": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE9push_backEPS1_": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTISt9exception": 12,
+      ".xt.prop._ZTISt9bad_alloc": 12,
+      ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
+      ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
+      ".debug_frame": 82032,
+      ".debug_info": 4090825,
+      ".debug_abbrev": 310678,
+      ".debug_loc": 658816,
+      ".debug_aranges": 31872,
+      ".debug_ranges": 85456,
+      ".debug_line": 1556890,
+      ".debug_str": 353155
+    },
+    "bin_bytes": 347408,
+    "breakdown": {
+      "groups": {
+        "esp-idf/other": {
+          "flash": 250821,
+          "ram": 18090
+        },
+        "arduino_core": {
+          "flash": 16878,
+          "ram": 607
+        },
+        "app_src": {
+          "flash": 6113,
+          "ram": 4134
+        },
+        "TFT_eSPI": {
+          "flash": 21675,
+          "ram": 36
+        },
+        "trezor_crypto": {
+          "flash": 46706,
+          "ram": 0
+        },
+        "signer_core": {
+          "flash": 2938,
+          "ram": 0
+        }
+      },
+      "objects": {
+        "app_src:display.cpp.o": {
+          "flash": 2061,
+          "ram": 233
+        },
+        "app_src:main.cpp.o": {
+          "flash": 3973,
+          "ram": 3901
+        },
+        "trezor_crypto:sha3.c.o": {
+          "flash": 2549,
+          "ram": 0
+        },
+        "signer_core:pipeline.c.o": {
+          "flash": 469,
+          "ram": 0
+        },
+        "signer_core:policy.c.o": {
+          "flash": 123,
+          "ram": 0
+        },
+        "signer_core:sc_types.c.o": {
+          "flash": 878,
+          "ram": 0
+        },
+        "signer_core:u256.c.o": {
+          "flash": 748,
+          "ram": 0
+        },
+        "trezor_crypto:ecdsa.c.o": {
+          "flash": 2178,
+          "ram": 0
+        },
+        "trezor_crypto:rfc6979.c.o": {
+          "flash": 350,
+          "ram": 0
+        },
+        "trezor_crypto:sha2.c.o": {
+          "flash": 1305,
+          "ram": 0
+        },
+        "trezor_crypto:bignum.c.o": {
+          "flash": 2553,
+          "ram": 0
+        },
+        "trezor_crypto:hmac_drbg.c.o": {
+          "flash": 672,
+          "ram": 0
+        },
+        "app_src:approval.cpp.o": {
+          "flash": 79,
+          "ram": 0
+        },
+        "trezor_crypto:memzero.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "signer_core:tx1559.c.o": {
+          "flash": 397,
+          "ram": 0
+        },
+        "signer_core:rlp.c.o": {
+          "flash": 308,
+          "ram": 0
+        },
+        "signer_core:sc_rand_esp.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "trezor_crypto:secp256k1.c.o": {
+          "flash": 37084,
+          "ram": 0
+        }
+      }
+    }
+  },
+  "s3_approval": {
+    "flash": 348285,
+    "static_ram": 22896,
+    "sections": {
+      ".rtc.text": 0,
+      ".rtc.dummy": 0,
+      ".rtc.force_fast": 0,
+      ".rtc_noinit": 16,
+      ".rtc.force_slow": 0,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 56551,
+      ".dram0.dummy": 41196,
+      ".dram0.data": 13560,
+      ".noinit": 0,
+      ".dram0.bss": 9336,
+      ".flash.text": 169867,
+      ".flash_rodata_dummy": 196608,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 107024,
+      ".flash.rodata_noload": 0,
+      ".iram0.text_end": 0,
+      ".iram0.data": 1,
+      ".iram0.bss": 0,
+      ".dram0.heap_start": 0,
+      ".xt.prop": 175440,
+      ".xt.lit": 5696,
+      ".xtensa.info": 56,
+      ".comment": 140,
+      ".xt.lit._ZN8TFT_eSPID5Ev": 0,
+      ".xt.lit._ZN8TFT_eSPI13end_nin_writeEv": 0,
+      ".xt.prop._ZN8TFT_eSPID5Ev": 0,
+      ".xt.prop._ZN8TFT_eSPI13end_nin_writeEv": 48,
+      ".xt.prop._ZN5Print17availableForWriteEv": 36,
+      ".xt.prop._ZN5Print5flushEv": 36,
+      ".xt.prop._ZN8TFT_eSPID2Ev": 36,
+      ".xt.prop._ZN8TFT_eSPID0Ev": 36,
+      ".xt.prop._ZTV8TFT_eSPI": 12,
+      ".xt.prop._ZN6Stream9readBytesEPhj": 36,
+      ".xt.prop._ZTV5HWCDC": 12,
+      ".xt.lit._ZN5Print5writeEPKc": 0,
+      ".xt.prop._ZN5Print5writeEPKc": 48,
+      ".xt.lit._ZN6String4initEv": 0,
+      ".xt.prop._ZN6String4initEv": 36,
+      ".xt.prop._ZNK6String3lenEv": 60,
+      ".xt.prop._ZN6String6setLenEi": 72,
+      ".xt.lit._ZN3nvs4Lock4initEv": 0,
+      ".xt.prop._ZN3nvs4Lock4initEv": 72,
+      ".xt.lit._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE17clearAndFreeNodesEv": 108,
+      ".xt.prop._ZN14intrusive_listIN3nvs7Storage14NamespaceEntryEE9push_backEPS2_": 60,
+      ".xt.lit._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD5Ev": 0,
+      ".xt.prop._ZN3nvs12NVSPartitionD2Ev": 36,
+      ".xt.prop._ZN3nvs12NVSPartitionD0Ev": 36,
+      ".xt.prop._ZTVN3nvs12NVSPartitionE": 12,
+      ".xt.lit._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD5Ev": 0,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD2Ev": 36,
+      ".xt.prop._ZN3nvs19NVSPartitionManagerD0Ev": 36,
+      ".xt.prop._ZN14intrusive_listIN3nvs12NVSPartitionEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTVN3nvs19NVSPartitionManagerE": 12,
+      ".xt.prop._ZN14intrusive_listIN3nvs8HashList13HashListBlockEE5eraseENS3_8iteratorE": 84,
+      ".xt.lit._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs4ItemC5EhNS_8ItemTypeEhPKch": 0,
+      ".xt.prop._ZN3nvs20isVariableLengthTypeENS_8ItemTypeE": 48,
+      ".xt.prop._ZN3nvs4ItemC2EhNS_8ItemTypeEhPKch": 60,
+      ".xt.prop._ZNK19CompressedEnumTableIN3nvs4Page10EntryStateELj2ELj126EE3getEjPS2_": 48,
+      ".xt.lit._ZN14intrusive_listIN3nvs4PageEE5clearEv": 0,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5clearEv": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE9push_backEPS1_": 60,
+      ".xt.prop._ZN14intrusive_listIN3nvs4PageEE5eraseENS2_8iteratorE": 84,
+      ".xt.prop._ZTISt9exception": 12,
+      ".xt.prop._ZTISt9bad_alloc": 12,
+      ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
+      ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
+      ".debug_frame": 82032,
+      ".debug_info": 4090829,
+      ".debug_abbrev": 310678,
+      ".debug_loc": 658802,
+      ".debug_aranges": 31872,
+      ".debug_ranges": 85432,
+      ".debug_line": 1556922,
+      ".debug_str": 353157
+    },
+    "bin_bytes": 348400,
+    "breakdown": {
+      "groups": {
+        "esp-idf/other": {
+          "flash": 250874,
+          "ram": 18090
+        },
+        "arduino_core": {
+          "flash": 16887,
+          "ram": 607
+        },
+        "app_src": {
+          "flash": 7016,
+          "ram": 4134
+        },
+        "TFT_eSPI": {
+          "flash": 21677,
+          "ram": 36
+        },
+        "trezor_crypto": {
+          "flash": 46706,
+          "ram": 0
+        },
+        "signer_core": {
+          "flash": 2938,
+          "ram": 0
+        }
+      },
+      "objects": {
+        "app_src:display.cpp.o": {
+          "flash": 2799,
+          "ram": 233
+        },
+        "app_src:main.cpp.o": {
+          "flash": 3984,
+          "ram": 3901
+        },
+        "app_src:approval.cpp.o": {
+          "flash": 233,
+          "ram": 0
+        },
+        "trezor_crypto:sha3.c.o": {
+          "flash": 2549,
+          "ram": 0
+        },
+        "signer_core:pipeline.c.o": {
+          "flash": 469,
+          "ram": 0
+        },
+        "signer_core:policy.c.o": {
+          "flash": 123,
+          "ram": 0
+        },
+        "signer_core:sc_types.c.o": {
+          "flash": 878,
+          "ram": 0
+        },
+        "signer_core:u256.c.o": {
+          "flash": 748,
+          "ram": 0
+        },
+        "trezor_crypto:ecdsa.c.o": {
+          "flash": 2178,
+          "ram": 0
+        },
+        "trezor_crypto:rfc6979.c.o": {
+          "flash": 350,
+          "ram": 0
+        },
+        "trezor_crypto:sha2.c.o": {
+          "flash": 1305,
+          "ram": 0
+        },
+        "trezor_crypto:bignum.c.o": {
+          "flash": 2553,
+          "ram": 0
+        },
+        "trezor_crypto:hmac_drbg.c.o": {
+          "flash": 672,
+          "ram": 0
+        },
+        "trezor_crypto:memzero.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "signer_core:tx1559.c.o": {
+          "flash": 397,
+          "ram": 0
+        },
+        "signer_core:rlp.c.o": {
+          "flash": 308,
+          "ram": 0
+        },
+        "signer_core:sc_rand_esp.c.o": {
+          "flash": 15,
+          "ram": 0
+        },
+        "trezor_crypto:secp256k1.c.o": {
+          "flash": 37084,
+          "ram": 0
+        }
+      }
+    }
+  }
+}

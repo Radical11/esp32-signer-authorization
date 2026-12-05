@@ -1,0 +1,41 @@
+board,env,policy_enabled,case_id,description,len,n,status,reason,phase,cyc_min,cyc_med,cyc_mean,cyc_p95,cyc_max,us_min,us_med,us_mean,us_p95,us_max,wall_us_med,stack_peak,stack_size,heap_free,heap_min_free,cpu_mhz
+esp32-devkit-v1,esp32_signonly,False,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,parse,1110,1110,1123.6,1125,2706,4.62,4.62,4.68,4.69,11.28,24428,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24428,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,hash,50229,50250,50808.1,52164,90276,209.29,209.38,211.7,217.35,376.15,24428,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,sign,5807265,5811100,5812138.6,5814501,6035175,24196.94,24212.92,24217.24,24227.09,25146.56,24428,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-recipient-0,permitted: full pipeline,52,200,SIGNED,NONE,total,5858655,5862688,5864070.3,5866248,6126566,24411.06,24427.87,24433.63,24442.7,25527.36,24428,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,parse,1110,1110,1116.0,1125,2163,4.62,4.62,4.65,4.69,9.01,24355,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24355,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,hash,50244,50265,50830.8,52179,88371,209.35,209.44,211.8,217.41,368.21,24355,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,sign,5790210,5793717,5794776.5,5795697,6015924,24125.88,24140.49,24144.9,24148.74,25066.35,24355,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,P-value-max,permitted: boundary value,53,200,SIGNED,NONE,total,5841615,5845344,5846723.2,5848215,6105405,24340.06,24355.6,24361.35,24367.56,25439.19,24355,1664,16384,266284,243988,240
+esp32-devkit-v1,esp32_signonly,False,D-chain-mainnet,rejected at first policy check,49,200,SIGNED,NONE,parse,1109,1110,1126.7,1125,2938,4.62,4.62,4.69,4.69,12.24,24380,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-chain-mainnet,rejected at first policy check,49,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24380,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-chain-mainnet,rejected at first policy check,49,200,SIGNED,NONE,hash,51150,51171,51727.5,53085,88347,213.12,213.21,215.53,221.19,368.11,24380,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-chain-mainnet,rejected at first policy check,49,200,SIGNED,NONE,sign,5794881,5798602,5799715.1,5801136,6024084,24145.34,24160.84,24165.48,24171.4,25100.35,24380,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-chain-mainnet,rejected at first policy check,49,200,SIGNED,NONE,total,5847162,5851174,5852569.3,5854197,6113541,24363.17,24379.89,24385.71,24392.49,25473.09,24380,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-value-max-plus-1,rejected at last policy check,53,200,SIGNED,NONE,parse,1108,1110,1118.2,1125,2553,4.62,4.62,4.66,4.69,10.64,24412,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-value-max-plus-1,rejected at last policy check,53,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24412,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-value-max-plus-1,rejected at last policy check,53,200,SIGNED,NONE,hash,51147,51168,51731.6,53082,89343,213.11,213.2,215.55,221.18,372.26,24412,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-value-max-plus-1,rejected at last policy check,53,200,SIGNED,NONE,sign,5802507,5806197,5807332.2,5808627,6013959,24177.11,24192.49,24197.22,24202.61,25058.16,24412,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,D-value-max-plus-1,rejected at last policy check,53,200,SIGNED,NONE,total,5855580,5858941,5860182.0,5861715,6104412,24398.25,24412.25,24417.42,24423.81,25435.05,24412,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-truncated-minus-1,malformed: outer list,51,200,SIGNED,NONE,parse,1110,1110,1111.1,1125,1125,4.62,4.62,4.63,4.69,4.69,24389,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-truncated-minus-1,malformed: outer list,51,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24389,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-truncated-minus-1,malformed: outer list,51,200,SIGNED,NONE,hash,49341,49341,49883.9,51255,85524,205.59,205.59,207.85,213.56,356.35,24389,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-truncated-minus-1,malformed: outer list,51,200,SIGNED,NONE,sign,5799045,5802547,5803636.3,5804847,6014103,24162.69,24177.28,24181.82,24186.86,25058.76,24389,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-truncated-minus-1,malformed: outer list,51,200,SIGNED,NONE,total,5849667,5853388,5854631.3,5855697,6100742,24373.61,24389.12,24394.3,24398.74,25419.76,24389,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-acl-is-string,malformed: last field,52,200,SIGNED,NONE,parse,1110,1110,1110.8,1115,1141,4.62,4.62,4.63,4.65,4.75,24339,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-acl-is-string,malformed: last field,52,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24339,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-acl-is-string,malformed: last field,52,200,SIGNED,NONE,hash,53136,53136,53713.6,55050,88320,221.4,221.4,223.81,229.38,368.0,24339,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-acl-is-string,malformed: last field,52,200,SIGNED,NONE,sign,5781705,5786554,5787682.8,5789037,6014991,24090.44,24110.64,24115.34,24120.99,25062.46,24339,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,M-acl-is-string,malformed: last field,52,200,SIGNED,NONE,total,5835951,5841232,5842507.2,5843964,6104426,24316.46,24338.47,24343.78,24349.85,25435.11,24339,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-erc20-transfer,unsupported: calldata,115,200,SIGNED,NONE,parse,1110,1110,1111.2,1125,1138,4.62,4.62,4.63,4.69,4.74,24382,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-erc20-transfer,unsupported: calldata,115,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24382,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-erc20-transfer,unsupported: calldata,115,200,SIGNED,NONE,hash,55082,55083,55655.0,56997,87462,229.51,229.51,231.9,237.49,364.43,24382,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-erc20-transfer,unsupported: calldata,115,200,SIGNED,NONE,sign,5791668,5795124,5796255.2,5797191,6024504,24131.95,24146.35,24151.06,24154.96,25102.1,24382,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-erc20-transfer,unsupported: calldata,115,200,SIGNED,NONE,total,5848122,5851719,5853021.5,5853717,6113076,24367.17,24382.16,24387.59,24390.49,25471.15,24382,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-legacy-eip155,unsupported: type byte,47,200,SIGNED,NONE,parse,1110,1110,1110.9,1125,1127,4.62,4.62,4.63,4.69,4.7,24374,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-legacy-eip155,unsupported: type byte,47,200,SIGNED,NONE,policy,0,0,0.0,0,0,0.0,0.0,0.0,0.0,0.0,24374,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-legacy-eip155,unsupported: type byte,47,200,SIGNED,NONE,hash,54012,54033,54610.9,55947,91248,225.05,225.14,227.55,233.11,380.2,24374,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-legacy-eip155,unsupported: type byte,47,200,SIGNED,NONE,sign,5790612,5794353,5795517.2,5796402,6018753,24127.55,24143.14,24147.99,24151.67,25078.14,24374,1664,16384,266240,243172,240
+esp32-devkit-v1,esp32_signonly,False,U-legacy-eip155,unsupported: type byte,47,200,SIGNED,NONE,total,5845755,5849869,5851239.0,5852217,6111111,24357.31,24374.45,24380.16,24384.24,25462.96,24374,1664,16384,266240,243172,240

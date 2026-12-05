@@ -1,0 +1,10 @@
+{
+  "name": "signer_core",
+  "version": "0.1.0",
+  "description": "Platform-independent EIP-1559 parser, policy engine and signing pipeline",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "dependencies": [{ "name": "trezor_crypto" }],
+  "build": { "srcDir": "src", "includeDir": "src" }
+}
