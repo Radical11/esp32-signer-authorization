@@ -1,6 +1,6 @@
 {
   "esp32_raw": {
-    "flash": 353413,
+    "flash": 353409,
     "static_ram": 25812,
     "sections": {
       ".rtc.text": 0,
@@ -18,7 +18,7 @@
       ".flash.appdesc": 256,
       ".flash.rodata": 109716,
       ".flash.rodata_noload": 0,
-      ".flash.text": 168203,
+      ".flash.text": 168199,
       ".iram0.text_end": 1,
       ".iram0.data": 0,
       ".iram0.bss": 0,
@@ -123,7 +123,7 @@
           "ram": 472
         },
         "app_src": {
-          "flash": 5908,
+          "flash": 5904,
           "ram": 4207
         },
         "trezor_crypto": {
@@ -141,7 +141,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 3754,
+          "flash": 3750,
           "ram": 3966
         },
         "trezor_crypto:sha3.c.o": {
@@ -200,7 +200,7 @@
     }
   },
   "esp32_m0": {
-    "flash": 354573,
+    "flash": 354569,
     "static_ram": 25812,
     "sections": {
       ".rtc.text": 0,
@@ -218,7 +218,7 @@
       ".flash.appdesc": 256,
       ".flash.rodata": 109716,
       ".flash.rodata_noload": 0,
-      ".flash.text": 168971,
+      ".flash.text": 168967,
       ".iram0.text_end": 1,
       ".iram0.data": 0,
       ".iram0.bss": 0,
@@ -307,7 +307,7 @@
       ".debug_line": 1495038,
       ".debug_str": 293609
     },
-    "bin_bytes": 354688,
+    "bin_bytes": 354672,
     "breakdown": {
       "groups": {
         "esp-idf/other": {
@@ -323,7 +323,7 @@
           "ram": 472
         },
         "app_src": {
-          "flash": 5906,
+          "flash": 5902,
           "ram": 4207
         },
         "trezor_crypto": {
@@ -341,7 +341,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 3752,
+          "flash": 3748,
           "ram": 3966
         },
         "trezor_crypto:sha3.c.o": {
@@ -408,7 +408,7 @@
     }
   },
   "esp32_m1_nofee": {
-    "flash": 355457,
+    "flash": 355445,
     "static_ram": 25812,
     "sections": {
       ".rtc.text": 0,
@@ -426,7 +426,7 @@
       ".flash.appdesc": 256,
       ".flash.rodata": 109940,
       ".flash.rodata_noload": 0,
-      ".flash.text": 169631,
+      ".flash.text": 169619,
       ".iram0.text_end": 1,
       ".iram0.data": 0,
       ".iram0.bss": 0,
@@ -507,7 +507,7 @@
       ".xt.prop._ZTVN9__gnu_cxx24__concurrence_lock_errorE": 12,
       ".xt.prop._ZTVN9__gnu_cxx26__concurrence_unlock_errorE": 12,
       ".debug_frame": 79200,
-      ".debug_info": 3669460,
+      ".debug_info": 3669450,
       ".debug_abbrev": 304764,
       ".debug_loc": 621345,
       ".debug_aranges": 31152,
@@ -515,7 +515,7 @@
       ".debug_line": 1496596,
       ".debug_str": 293668
     },
-    "bin_bytes": 355568,
+    "bin_bytes": 355552,
     "breakdown": {
       "groups": {
         "esp-idf/other": {
@@ -531,7 +531,7 @@
           "ram": 472
         },
         "app_src": {
-          "flash": 6329,
+          "flash": 6317,
           "ram": 4207
         },
         "trezor_crypto": {
@@ -549,7 +549,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 4175,
+          "flash": 4163,
           "ram": 3966
         },
         "trezor_crypto:sha3.c.o": {
@@ -620,7 +620,7 @@
     }
   },
   "esp32_m1_approval": {
-    "flash": 356497,
+    "flash": 356489,
     "static_ram": 25812,
     "sections": {
       ".rtc.text": 0,
@@ -638,7 +638,7 @@
       ".flash.appdesc": 256,
       ".flash.rodata": 110052,
       ".flash.rodata_noload": 0,
-      ".flash.text": 170559,
+      ".flash.text": 170551,
       ".iram0.text_end": 1,
       ".iram0.data": 0,
       ".iram0.bss": 0,
@@ -719,7 +719,7 @@
       ".xt.prop._ZTVN9__gnu_cxx24__concurrence_lock_errorE": 12,
       ".xt.prop._ZTVN9__gnu_cxx26__concurrence_unlock_errorE": 12,
       ".debug_frame": 79200,
-      ".debug_info": 3669491,
+      ".debug_info": 3669481,
       ".debug_abbrev": 304754,
       ".debug_loc": 621318,
       ".debug_aranges": 31152,
@@ -727,7 +727,7 @@
       ".debug_line": 1496627,
       ".debug_str": 293671
     },
-    "bin_bytes": 356608,
+    "bin_bytes": 356592,
     "breakdown": {
       "groups": {
         "esp-idf/other": {
@@ -743,7 +743,7 @@
           "ram": 472
         },
         "app_src": {
-          "flash": 7210,
+          "flash": 7202,
           "ram": 4207
         },
         "trezor_crypto": {
@@ -761,7 +761,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 4175,
+          "flash": 4167,
           "ram": 3966
         },
         "trezor_crypto:sha3.c.o": {
@@ -832,7 +832,7 @@
     }
   },
   "s3_raw": {
-    "flash": 346113,
+    "flash": 346109,
     "static_ram": 22976,
     "sections": {
       ".rtc.text": 0,
@@ -846,7 +846,7 @@
       ".dram0.data": 13560,
       ".noinit": 0,
       ".dram0.bss": 9416,
-      ".flash.text": 167855,
+      ".flash.text": 167851,
       ".flash_rodata_dummy": 196608,
       ".flash.appdesc": 256,
       ".flash.rodata": 106864,
@@ -927,7 +927,7 @@
           "ram": 607
         },
         "app_src": {
-          "flash": 6034,
+          "flash": 6030,
           "ram": 4207
         },
         "TFT_eSPI": {
@@ -949,7 +949,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 3852,
+          "flash": 3848,
           "ram": 3966
         },
         "trezor_crypto:sha3.c.o": {
@@ -1008,7 +1008,7 @@
     }
   },
   "s3_m0": {
-    "flash": 346877,
+    "flash": 346873,
     "static_ram": 22976,
     "sections": {
       ".rtc.text": 0,
@@ -1022,7 +1022,7 @@
       ".dram0.data": 13560,
       ".noinit": 0,
       ".dram0.bss": 9416,
-      ".flash.text": 168619,
+      ".flash.text": 168615,
       ".flash_rodata_dummy": 196608,
       ".flash.appdesc": 256,
       ".flash.rodata": 106864,
@@ -1091,7 +1091,7 @@
       ".debug_line": 1555968,
       ".debug_str": 353093
     },
-    "bin_bytes": 346992,
+    "bin_bytes": 346976,
     "breakdown": {
       "groups": {
         "esp-idf/other": {
@@ -1103,7 +1103,7 @@
           "ram": 607
         },
         "app_src": {
-          "flash": 6036,
+          "flash": 6032,
           "ram": 4207
         },
         "TFT_eSPI": {
@@ -1125,7 +1125,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 3854,
+          "flash": 3850,
           "ram": 3966
         },
         "trezor_crypto:sha3.c.o": {
@@ -1192,7 +1192,7 @@
     }
   },
   "s3_m1_nofee": {
-    "flash": 347709,
+    "flash": 347697,
     "static_ram": 22976,
     "sections": {
       ".rtc.text": 0,
@@ -1206,7 +1206,7 @@
       ".dram0.data": 13560,
       ".noinit": 0,
       ".dram0.bss": 9416,
-      ".flash.text": 169227,
+      ".flash.text": 169215,
       ".flash_rodata_dummy": 196608,
       ".flash.appdesc": 256,
       ".flash.rodata": 107088,
@@ -1267,7 +1267,7 @@
       ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
       ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
       ".debug_frame": 82032,
-      ".debug_info": 4091516,
+      ".debug_info": 4091506,
       ".debug_abbrev": 310762,
       ".debug_loc": 658811,
       ".debug_aranges": 31872,
@@ -1275,7 +1275,7 @@
       ".debug_line": 1557677,
       ".debug_str": 353152
     },
-    "bin_bytes": 347824,
+    "bin_bytes": 347808,
     "breakdown": {
       "groups": {
         "esp-idf/other": {
@@ -1287,7 +1287,7 @@
           "ram": 607
         },
         "app_src": {
-          "flash": 6459,
+          "flash": 6447,
           "ram": 4207
         },
         "TFT_eSPI": {
@@ -1309,7 +1309,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 4277,
+          "flash": 4265,
           "ram": 3966
         },
         "trezor_crypto:sha3.c.o": {
@@ -1380,7 +1380,7 @@
     }
   },
   "s3_m1_approval": {
-    "flash": 348685,
+    "flash": 348677,
     "static_ram": 22976,
     "sections": {
       ".rtc.text": 0,
@@ -1394,7 +1394,7 @@
       ".dram0.data": 13560,
       ".noinit": 0,
       ".dram0.bss": 9416,
-      ".flash.text": 170091,
+      ".flash.text": 170083,
       ".flash_rodata_dummy": 196608,
       ".flash.appdesc": 256,
       ".flash.rodata": 107200,
@@ -1455,7 +1455,7 @@
       ".xt.prop._ZTVN10__cxxabiv117__class_type_infoE": 12,
       ".xt.prop._ZTVN10__cxxabiv120__si_class_type_infoE": 12,
       ".debug_frame": 82032,
-      ".debug_info": 4091547,
+      ".debug_info": 4091537,
       ".debug_abbrev": 310752,
       ".debug_loc": 658784,
       ".debug_aranges": 31872,
@@ -1463,7 +1463,7 @@
       ".debug_line": 1557708,
       ".debug_str": 353155
     },
-    "bin_bytes": 348800,
+    "bin_bytes": 348784,
     "breakdown": {
       "groups": {
         "esp-idf/other": {
@@ -1475,7 +1475,7 @@
           "ram": 607
         },
         "app_src": {
-          "flash": 7352,
+          "flash": 7344,
           "ram": 4207
         },
         "TFT_eSPI": {
@@ -1497,7 +1497,7 @@
           "ram": 241
         },
         "app_src:main.cpp.o": {
-          "flash": 4277,
+          "flash": 4269,
           "ram": 3966
         },
         "app_src:approval.cpp.o": {

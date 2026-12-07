@@ -58,14 +58,18 @@ while pressing BOOT, to record approval-mode outcomes. Its timings exclude the h
   parser from the cache. To test it, mark the parser `IRAM_ATTR` and re-measure. Report the signing-path
   number as the realistic cost: a real request usually follows a previous signature.
 - **Code layout changes signing time between builds.** With the same signing code and inputs, the
-  `sign` phase of P-recipient-0 has a BENCH median (n = 200) of 24.26 ms in `esp32_raw`, 24.38 ms in
-  `esp32_m1_nofee`, and 31.81 ms in `esp32_m0`. In `m0` it also depends on the input (34.78 ms for
-  D-chain-mainnet). This was measured on 2026-12-06 with firmware 0.2.0 at `ff3dab5-dirty`. The likely cause
+  `sign` phase of P-recipient-0 has a BENCH median (n = 200) of 24.26 ms in `esp32_raw`, 24.58 ms in
+  `esp32_m1_nofee`, and 37.91 ms in `esp32_m0` (commit `2c31e7c`, 2026-12-07). In `m0` it also depends
+  on the input (40.89 ms for D-chain-mainnet). Changing only the embedded revision string moved `m0`
+  from 31.81 ms (uncommitted tree, 2026-12-06) to 37.91 ms. The likely cause
   is flash-cache conflicts between the bignum code and the ~30 KB precomputed point table, which move
   with the link layout. This is not verified. Consequences: (1) compare the cost of checks by the
   `parse` and `policy` phases measured within a build, never by subtracting end-to-end totals of two
   builds; (2) before the final runs, either place the signing hot path in IRAM so that `sign` no longer
   depends on layout, or report the spread as a threat to validity. Decide this at Review 2.
+- **Stack peak on refusal paths varies between runs** (480–800 B for the same request), probably because
+  interrupts that arrive during the run spill register windows onto the worker task's stack. The peak
+  on the signing path (1,664–1,680 B) is stable. Report the maximum over runs.
 - **Timer overhead.** Every phase boundary reads both clocks. The raw control's `parse` (a length
   check) measures about 4.6 µs, which is the floor for any phase.
 - **Single-shot vs BENCH.** `run_eval.py` timings come from one request at a time with serial I/O in

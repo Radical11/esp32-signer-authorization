@@ -8,9 +8,9 @@ Categories are defined against the Model 1 policy, so `disallowed signed` is the
 
 | board | config | build | evidence | permitted signed + verified | false rejections | disallowed signed | fee-risk signed | malformed signed | unsupported signed | oracle mismatches | verify failures |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| esp32-devkit-v1 | raw | esp32_signonly | pilot (fw 0.1.0) | 38/38 (100%) | 0/38 (0%) | 22/22 (100%) | 3/3 (100%) | 39/41 (95%) | 14/14 (100%) | 0 | 0 |
+| esp32-devkit-v1 | raw | esp32_raw | board | 38/38 (100%) | 0/38 (0%) | 22/22 (100%) | 3/3 (100%) | 39/41 (95%) | 14/14 (100%) | 0 | 0 |
 | esp32-devkit-v1 | m0 | esp32_m0 | board | 38/38 (100%) | 0/38 (0%) | 22/22 (100%) | 3/3 (100%) | 0/41 (0%) | 0/14 (0%) | 0 | 0 |
-| esp32-devkit-v1 | m1_nofee | esp32_policy | pilot (fw 0.1.0) | 38/38 (100%) | 0/38 (0%) | 0/22 (0%) | 3/3 (100%) | 0/41 (0%) | 0/14 (0%) | 0 | 0 |
+| esp32-devkit-v1 | m1_nofee | esp32_m1_nofee | board | 38/38 (100%) | 0/38 (0%) | 0/22 (0%) | 3/3 (100%) | 0/41 (0%) | 0/14 (0%) | 0 | 0 |
 
 Outcome counts per category (first repetition of each case):
 
@@ -41,28 +41,28 @@ Outcome counts per category (first repetition of each case):
 
 | board | config | evidence | request | outcome | parse µs | policy µs | hash µs | sign ms | total ms | check share | stack peak B |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| esp32-devkit-v1 | raw | board | P-recipient-0 | SIGNED | 4.6 | 0.0 | 209.3 | 24.26 | 24.479 | 0.02% | 1664 |
-| esp32-devkit-v1 | raw | board | P-value-max | SIGNED | 4.6 | 0.0 | 213.4 | 24.17 | 24.391 | 0.02% | 1664 |
-| esp32-devkit-v1 | raw | board | D-chain-mainnet | SIGNED | 4.6 | 0.0 | 209.6 | 24.21 | 24.424 | 0.02% | 1664 |
-| esp32-devkit-v1 | raw | board | D-value-max-plus-1 | SIGNED | 4.6 | 0.0 | 221.3 | 24.26 | 24.484 | 0.02% | 1664 |
-| esp32-devkit-v1 | raw | board | M-truncated-minus-1 | SIGNED | 4.6 | 0.0 | 209.5 | 24.24 | 24.455 | 0.02% | 1664 |
-| esp32-devkit-v1 | raw | board | M-acl-is-string | SIGNED | 4.6 | 0.0 | 213.4 | 24.18 | 24.396 | 0.02% | 1664 |
-| esp32-devkit-v1 | raw | board | U-erc20-transfer | SIGNED | 4.6 | 0.0 | 221.4 | 24.20 | 24.426 | 0.02% | 1664 |
-| esp32-devkit-v1 | raw | board | U-legacy-eip155 | SIGNED | 4.6 | 0.0 | 217.6 | 24.19 | 24.414 | 0.02% | 1664 |
-| esp32-devkit-v1 | m0 | board | P-recipient-0 | SIGNED | 56.8 | 0.0 | 197.5 | 31.81 | 32.068 | 0.18% | 1680 |
-| esp32-devkit-v1 | m0 | board | P-value-max | SIGNED | 48.8 | 0.0 | 217.4 | 31.77 | 32.038 | 0.15% | 1680 |
-| esp32-devkit-v1 | m0 | board | D-chain-mainnet | SIGNED | 52.9 | 0.0 | 205.6 | 34.78 | 35.038 | 0.15% | 1680 |
-| esp32-devkit-v1 | m0 | board | D-value-max-plus-1 | SIGNED | 48.8 | 0.0 | 209.3 | 34.74 | 34.995 | 0.14% | 1680 |
-| esp32-devkit-v1 | m0 | board | M-truncated-minus-1 | TRUNCATED | 1.1 | 0.0 | 0.0 | 0.00 | 0.001 | 100.00% | 656 |
-| esp32-devkit-v1 | m0 | board | M-acl-is-string | EXPECTED_LIST | 4.6 | 0.0 | 0.0 | 0.00 | 0.005 | 100.00% | 528 |
-| esp32-devkit-v1 | m0 | board | U-erc20-transfer | HAS_DATA | 5.1 | 0.0 | 0.0 | 0.00 | 0.005 | 100.00% | 656 |
-| esp32-devkit-v1 | m0 | board | U-legacy-eip155 | TX_TYPE | 0.8 | 0.0 | 0.0 | 0.00 | 0.001 | 100.00% | 592 |
-| esp32-devkit-v1 | m1_nofee | board | P-recipient-0 | SIGNED | 53.0 | 23.1 | 201.4 | 24.38 | 24.663 | 0.31% | 1680 |
-| esp32-devkit-v1 | m1_nofee | board | P-value-max | SIGNED | 69.0 | 23.8 | 197.4 | 24.35 | 24.645 | 0.38% | 1680 |
+| esp32-devkit-v1 | raw | board | P-recipient-0 | SIGNED | 4.6 | 0.0 | 209.3 | 24.26 | 24.477 | 0.02% | 1664 |
+| esp32-devkit-v1 | raw | board | P-value-max | SIGNED | 4.6 | 0.0 | 213.4 | 24.18 | 24.402 | 0.02% | 1664 |
+| esp32-devkit-v1 | raw | board | D-chain-mainnet | SIGNED | 4.6 | 0.0 | 209.6 | 24.20 | 24.417 | 0.02% | 1664 |
+| esp32-devkit-v1 | raw | board | D-value-max-plus-1 | SIGNED | 4.6 | 0.0 | 221.3 | 24.26 | 24.490 | 0.02% | 1664 |
+| esp32-devkit-v1 | raw | board | M-truncated-minus-1 | SIGNED | 4.6 | 0.0 | 209.4 | 24.25 | 24.461 | 0.02% | 1664 |
+| esp32-devkit-v1 | raw | board | M-acl-is-string | SIGNED | 4.6 | 0.0 | 217.3 | 24.21 | 24.436 | 0.02% | 1664 |
+| esp32-devkit-v1 | raw | board | U-erc20-transfer | SIGNED | 4.6 | 0.0 | 225.4 | 24.23 | 24.459 | 0.02% | 1664 |
+| esp32-devkit-v1 | raw | board | U-legacy-eip155 | SIGNED | 4.6 | 0.0 | 217.5 | 24.21 | 24.433 | 0.02% | 1664 |
+| esp32-devkit-v1 | m0 | board | P-recipient-0 | SIGNED | 60.8 | 0.0 | 201.4 | 37.91 | 38.171 | 0.16% | 1680 |
+| esp32-devkit-v1 | m0 | board | P-value-max | SIGNED | 48.8 | 0.0 | 217.4 | 37.88 | 38.151 | 0.13% | 1680 |
+| esp32-devkit-v1 | m0 | board | D-chain-mainnet | SIGNED | 52.9 | 0.0 | 209.5 | 40.89 | 41.155 | 0.13% | 1680 |
+| esp32-devkit-v1 | m0 | board | D-value-max-plus-1 | SIGNED | 52.9 | 0.0 | 213.3 | 40.84 | 41.112 | 0.13% | 1680 |
+| esp32-devkit-v1 | m0 | board | M-truncated-minus-1 | TRUNCATED | 1.1 | 0.0 | 0.0 | 0.00 | 0.001 | 100.00% | 560 |
+| esp32-devkit-v1 | m0 | board | M-acl-is-string | EXPECTED_LIST | 4.6 | 0.0 | 0.0 | 0.00 | 0.005 | 100.00% | 720 |
+| esp32-devkit-v1 | m0 | board | U-erc20-transfer | HAS_DATA | 5.1 | 0.0 | 0.0 | 0.00 | 0.005 | 100.00% | 800 |
+| esp32-devkit-v1 | m0 | board | U-legacy-eip155 | TX_TYPE | 0.8 | 0.0 | 0.0 | 0.00 | 0.001 | 100.00% | 480 |
+| esp32-devkit-v1 | m1_nofee | board | P-recipient-0 | SIGNED | 48.9 | 19.1 | 201.4 | 24.58 | 24.852 | 0.27% | 1680 |
+| esp32-devkit-v1 | m1_nofee | board | P-value-max | SIGNED | 68.7 | 23.7 | 201.5 | 24.36 | 24.652 | 0.37% | 1680 |
 | esp32-devkit-v1 | m1_nofee | board | D-chain-mainnet | CHAIN_ID | 5.2 | 1.1 | 0.0 | 0.00 | 0.006 | 99.84% | 720 |
-| esp32-devkit-v1 | m1_nofee | board | D-value-max-plus-1 | VALUE_EXCEEDS_MAX | 5.2 | 4.0 | 0.0 | 0.00 | 0.009 | 100.00% | 656 |
+| esp32-devkit-v1 | m1_nofee | board | D-value-max-plus-1 | VALUE_EXCEEDS_MAX | 5.2 | 4.0 | 0.0 | 0.00 | 0.009 | 100.00% | 640 |
 | esp32-devkit-v1 | m1_nofee | board | M-truncated-minus-1 | TRUNCATED | 1.1 | 0.0 | 0.0 | 0.00 | 0.001 | 100.00% | 480 |
-| esp32-devkit-v1 | m1_nofee | board | M-acl-is-string | EXPECTED_LIST | 4.6 | 0.0 | 0.0 | 0.00 | 0.005 | 100.00% | 592 |
+| esp32-devkit-v1 | m1_nofee | board | M-acl-is-string | EXPECTED_LIST | 4.6 | 0.0 | 0.0 | 0.00 | 0.005 | 100.00% | 768 |
 | esp32-devkit-v1 | m1_nofee | board | U-erc20-transfer | HAS_DATA | 5.1 | 0.0 | 0.0 | 0.00 | 0.005 | 100.00% | 720 |
 | esp32-devkit-v1 | m1_nofee | board | U-legacy-eip155 | TX_TYPE | 0.8 | 0.0 | 0.0 | 0.00 | 0.001 | 100.00% | 480 |
 
@@ -74,28 +74,28 @@ _The raw control reports its length check as `parse`. Times are cycle counts div
 
 | build | flash B | static RAM B | signer_core flash B | trezor_crypto flash B |
 |---|---|---|---|---|
-| esp32_raw | 353413 | 25812 | 1737 | 46518 |
-| esp32_m0 | 354573 | 25812 | 2502 | 46518 |
-| esp32_m1_nofee | 355457 | 25812 | 2895 | 46518 |
-| esp32_m1_approval | 356497 | 25812 | 2895 | 46518 |
-| s3_raw | 346113 | 22976 | 1776 | 46706 |
-| s3_m0 | 346877 | 22976 | 2533 | 46706 |
-| s3_m1_nofee | 347709 | 22976 | 2938 | 46706 |
-| s3_m1_approval | 348685 | 22976 | 2938 | 46706 |
+| esp32_raw | 353409 | 25812 | 1737 | 46518 |
+| esp32_m0 | 354569 | 25812 | 2502 | 46518 |
+| esp32_m1_nofee | 355445 | 25812 | 2895 | 46518 |
+| esp32_m1_approval | 356489 | 25812 | 2895 | 46518 |
+| s3_raw | 346109 | 22976 | 1776 | 46706 |
+| s3_m0 | 346873 | 22976 | 2533 | 46706 |
+| s3_m1_nofee | 347697 | 22976 | 2938 | 46706 |
+| s3_m1_approval | 348677 | 22976 | 2938 | 46706 |
 
 Size differences between configurations of the same board:
 
 | board | comparison | flash delta B | static RAM delta B |
 |---|---|---|---|
 | esp32 | Model 0 parser + scope checks (`m0` - `raw`) | +1160 | +0 |
-| esp32 | Model 1 policy over Model 0 (`m1_nofee` - `m0`) | +884 | +0 |
-| esp32 | Model 1 over raw control (`m1_nofee` - `raw`) | +2044 | +0 |
+| esp32 | Model 1 policy over Model 0 (`m1_nofee` - `m0`) | +876 | +0 |
+| esp32 | Model 1 over raw control (`m1_nofee` - `raw`) | +2036 | +0 |
 | s3 | Model 0 parser + scope checks (`m0` - `raw`) | +764 | +0 |
-| s3 | Model 1 policy over Model 0 (`m1_nofee` - `m0`) | +832 | +0 |
-| s3 | Model 1 over raw control (`m1_nofee` - `raw`) | +1596 | +0 |
+| s3 | Model 1 policy over Model 0 (`m1_nofee` - `m0`) | +824 | +0 |
+| s3 | Model 1 over raw control (`m1_nofee` - `raw`) | +1588 | +0 |
 
 ## 4. Provenance
 
-- **esp32-devkit-v1 / m0** (`esp32_m0`, board): fw 0.2.0, firmware git `ff3dab5ea380-dirty`, ELF SHA-256 `8c543478d05b06e0`, ESP32-D0WDQ6 rev 1, 240 MHz, IDF v4.4.7-dirty, Arduino 2.0.17, host commit `ff3dab5-dirty`, 418 cases x 5, run 20261206-225306
-- **esp32-devkit-v1 / m1_nofee** (`esp32_policy`, pilot (fw 0.1.0)): fw 0.1.0, firmware revision not reported (fw 0.1.x), ESP32-D0WDQ6 rev 1, 240 MHz, IDF v4.4.7-dirty, Arduino 2.0.17, host commit `unknown`, 418 cases x 5, run 20261205-233234
-- **esp32-devkit-v1 / raw** (`esp32_signonly`, pilot (fw 0.1.0)): fw 0.1.0, firmware revision not reported (fw 0.1.x), ESP32-D0WDQ6 rev 1, 240 MHz, IDF v4.4.7-dirty, Arduino 2.0.17, host commit `unknown`, 418 cases x 5, run 20261205-233551
+- **esp32-devkit-v1 / m0** (`esp32_m0`, board): fw 0.2.0, firmware git `2c31e7c4bd1f`, ELF SHA-256 `a185117c892c44be`, ESP32-D0WDQ6 rev 1, 240 MHz, IDF v4.4.7-dirty, Arduino 2.0.17, host commit `2c31e7c`, 418 cases x 5, run 20261207-205407
+- **esp32-devkit-v1 / m1_nofee** (`esp32_m1_nofee`, board): fw 0.2.0, firmware git `2c31e7c4bd1f`, ELF SHA-256 `a04e44091ba72118`, ESP32-D0WDQ6 rev 1, 240 MHz, IDF v4.4.7-dirty, Arduino 2.0.17, host commit `2c31e7c`, 418 cases x 5, run 20261207-210224
+- **esp32-devkit-v1 / raw** (`esp32_raw`, board): fw 0.2.0, firmware git `2c31e7c4bd1f`, ELF SHA-256 `3ac549cb2030680e`, ESP32-D0WDQ6 rev 1, 240 MHz, IDF v4.4.7-dirty, Arduino 2.0.17, host commit `2c31e7c`, 418 cases x 5, run 20261207-205750

@@ -36,7 +36,7 @@ commit: `git` without `-dirty` and a matching local build.
 
 | Board | Marking / seller | MAC (`esptool.py chip_id`) | USB bridge | Notes |
 |---|---|---|---|---|
-| ESP32 DevKit V1 | ESP32-D0WD (WROOM-32) | | CP2102 (COM6 on the main laptop) | primary board |
+| ESP32 DevKit V1 | ESP32-D0WDQ6 rev 1 (WROOM-32) | b4:8a:0a:b3:65:80 | CP2102 (COM6 on the main laptop) | primary board |
 | ESP32-S3 Super Mini | ESP32-S3FH4R2 | | native | replication |
 | TFT | controller: ILI9341, size: 2.4" 240×320 "TFT SPI 240X320 V1.3" | | | J1 open, VCC from 5 V |
 
@@ -44,7 +44,9 @@ commit: `git` without `-dirty` and a matching local build.
 
 | Date | Who | Board | Env | Command | Result folder | Host / cable / power | Notes |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 2026-12-05 | Claude (for the team) | DevKit | `esp32_policy`, `esp32_signonly` | run_eval ×5, bench | `20261205-*` | main laptop, COM6 | pilot, fw 0.1.0, no build identity |
+| 2026-12-06 | Claude (for the team) | DevKit | `esp32_m0`, `esp32_raw`, `esp32_m1_nofee` | demo, run_eval ×5 (m0), bench | `20261206-*` | main laptop, COM6 | uncommitted tree (`ff3dab5-dirty`); superseded |
+| 2026-12-07 | Claude (for the team) | DevKit | `esp32_test`, `esp32_m0`, `esp32_raw`, `esp32_m1_nofee` | pio test, demo, run_eval ×5, bench n=200 | `20261207-*` | main laptop, COM6, direct USB | Review 1 evidence, commit `2c31e7c` clean; one upload "Connecting" failure, retried |
 
 ## Checklist before a measurement session
 
