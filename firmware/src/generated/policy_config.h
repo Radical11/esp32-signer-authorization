@@ -3,10 +3,22 @@
 #include <stdint.h>
 #include "policy.h"
 
+// Fingerprint of the policy values (host/signer_host/config.py Policy.policy_id).
+#define POLICY_ID "6fc1bd41c72514e6"
 #define POLICY_CHAIN_ID_DEC "11155111"
 #define POLICY_MAX_VALUE_DEC "100000000000000000"
 #define POLICY_MAX_FEE_DEC ""
+#define POLICY_HAS_MAX_FEE 0
 #define POLICY_ALLOW_COUNT 3
+
+// The fee-exposure cap (maxFeePerGas * gasLimit <= max_fee_wei) is part of the
+// policy values but enforced only in builds with FEE_CAP=1 (Model 1 fee ablation).
+#ifndef FEE_CAP
+#define FEE_CAP 0
+#endif
+#if FEE_CAP && !POLICY_HAS_MAX_FEE
+#error "FEE_CAP=1 needs max_fee_wei in config/policy.json (then re-run host/gen_policy_header.py)"
+#endif
 
 static const uint8_t kPolicyChainId[] = {0xaa, 0x36, 0xa7};
 static const uint8_t kPolicyMaxValue[] = {0x01, 0x63, 0x45, 0x78, 0x5d, 0x8a, 0x00, 0x00};
@@ -21,5 +33,5 @@ static const sc_policy_t kPolicy = {
     kPolicyChainId, sizeof(kPolicyChainId),
     kPolicyAllow, POLICY_ALLOW_COUNT,
     kPolicyMaxValue, sizeof(kPolicyMaxValue),
-    false, kPolicyMaxFee, sizeof(kPolicyMaxFee),
+    FEE_CAP ? true : false, kPolicyMaxFee, sizeof(kPolicyMaxFee),
 };

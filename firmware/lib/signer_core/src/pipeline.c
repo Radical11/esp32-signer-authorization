@@ -50,15 +50,17 @@ void sc_process(const sc_config_t *cfg, const uint8_t *raw, size_t len,
   memset(out, 0, sizeof(*out));
   sw_start(&sw);
 
-#if POLICY_ENABLED
+#if SC_PARSE_ENABLED
   sc_reason_t r = sc_tx1559_parse(raw, len, &out->tx);
   sw_lap(&sw, out, SC_PH_PARSE);
   if (r != SC_R_NONE) return finish(out, r);
   out->parsed = true;
 
+#if SC_POLICY_ENABLED
   r = sc_policy_check(cfg->policy, &out->tx);
   sw_lap(&sw, out, SC_PH_POLICY);
   if (r != SC_R_NONE) return finish(out, r);
+#endif
 
   if (cfg->approve) {  // human wait is deliberately not timed
     r = cfg->approve(&out->tx, cfg->approve_ctx);
@@ -66,7 +68,7 @@ void sc_process(const sc_config_t *cfg, const uint8_t *raw, size_t len,
     if (r != SC_R_NONE) return finish(out, r);
   }
 #else
-  // Signing-only baseline: minimal sanity check, no parsing.
+  // Raw-signing control: minimal sanity check, no parsing.
   if (len == 0) return finish(out, SC_R_EMPTY);
   if (len > SC_MAX_TX_BYTES) return finish(out, SC_R_TOO_LONG);
   sw_lap(&sw, out, SC_PH_PARSE);

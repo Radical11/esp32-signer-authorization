@@ -80,5 +80,5 @@ Two consequences worth stating in the report:
 
 ## Signing-only build
 
-With `POLICY_ENABLED=0` only step 1 runs. Everything else, including legacy transactions, garbage
+In the raw control (`SIGNER_MODEL=-1`) only step 1 runs. Everything else, including legacy transactions, garbage
 bytes and already-signed transactions, is hashed and signed. That is the baseline the study compares against.

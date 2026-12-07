@@ -2,7 +2,8 @@
 
 A separate Python implementation of the rules in docs/04-transaction-format.md
 and docs/05-policy.md. It is used to compute the expected outcome of every test
-case, and the device must agree with it case by case.
+case under every configuration (docs/00-overview.md, "Models"), and the device
+must agree with it case by case.
 """
 
 from __future__ import annotations
@@ -11,6 +12,34 @@ from dataclasses import dataclass
 
 from .codes import MAX_TX_BYTES, Reason, Status, status_of
 from .config import Policy
+
+
+@dataclass(frozen=True)
+class Config:
+    """One experimental configuration, as selected by SIGNER_MODEL / FEE_CAP in firmware."""
+
+    name: str
+    model: int  # -1 raw control, 0, 1 (2 is added for Review 2)
+    fee_cap: bool = False
+    description: str = ""
+
+    @property
+    def parses(self) -> bool:
+        return self.model >= 0
+
+    @property
+    def applies_policy(self) -> bool:
+        return self.model >= 1
+
+
+CONFIGS: dict[str, Config] = {c.name: c for c in (
+    Config("raw", -1, description="control: signs any non-empty input up to 1024 bytes"),
+    Config("m0", 0, description="Model 0: native-transfer format and scope checks, then sign"),
+    Config("m1_nofee", 1, description="Model 1, fee cap disabled: chain, recipients, max value"),
+)}
+DEFAULT_CONFIG = "m1_nofee"
+# Config names used by runs made with firmware 0.1.x (before the model split).
+LEGACY_CONFIG = {"signonly": "raw", "policy": "m1_nofee"}
 
 N_FIELDS = 9
 F_TO, F_DATA, F_ACL = 5, 7, 8
@@ -123,7 +152,7 @@ def parse_reason(raw: bytes) -> tuple[Reason, list[Item] | None]:
     return Reason.NONE, items
 
 
-def policy_reason(items: list[Item], pol: Policy) -> Reason:
+def policy_reason(items: list[Item], pol: Policy, fee_cap: bool = False) -> Reason:
     as_int = lambda i: int.from_bytes(items[i].payload, "big")  # noqa: E731
     if as_int(0) != pol.chain_id:
         return Reason.CHAIN_ID
@@ -131,14 +160,15 @@ def policy_reason(items: list[Item], pol: Policy) -> Reason:
         return Reason.RECIPIENT
     if as_int(6) > pol.max_value_wei:
         return Reason.VALUE_EXCEEDS_MAX
-    if pol.max_fee_wei is not None and as_int(3) * as_int(4) > pol.max_fee_wei:
+    if fee_cap and as_int(3) * as_int(4) > pol.max_fee_wei:
         return Reason.FEE_EXCEEDS_MAX
     return Reason.NONE
 
 
-def classify(raw: bytes, pol: Policy, policy_enabled: bool = True) -> tuple[Status, Reason]:
-    """Expected device decision for `raw` under the given build configuration."""
-    if not policy_enabled:  # signing-only baseline
+def classify(raw: bytes, pol: Policy, config: str = DEFAULT_CONFIG) -> tuple[Status, Reason]:
+    """Expected device decision for `raw` under the named configuration (see CONFIGS)."""
+    cfg = CONFIGS[LEGACY_CONFIG.get(config, config)]
+    if not cfg.parses:  # raw-signing control
         if len(raw) == 0:
             r = Reason.EMPTY
         elif len(raw) > MAX_TX_BYTES:
@@ -148,6 +178,8 @@ def classify(raw: bytes, pol: Policy, policy_enabled: bool = True) -> tuple[Stat
         return status_of(r), r
 
     r, items = parse_reason(raw)
-    if r == Reason.NONE:
-        r = policy_reason(items, pol)
+    if r == Reason.NONE and cfg.applies_policy:
+        if cfg.fee_cap and pol.max_fee_wei is None:
+            raise ValueError(f"{cfg.name} needs max_fee_wei in config/policy.json")
+        r = policy_reason(items, pol, cfg.fee_cap)
     return status_of(r), r

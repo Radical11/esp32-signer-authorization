@@ -50,14 +50,11 @@ static void short_addr(const char *full, char *out, size_t n) {
 }
 
 static void draw_header() {
-  uint16_t bg = g_info.policy_enabled ? TFT_NAVY : TFT_MAROON;
+  uint16_t bg = g_info.model >= 1 ? TFT_NAVY : g_info.model == 0 ? TFT_DARKGREEN : TFT_MAROON;
   tft.fillRect(0, 0, W, LH + 6, bg);
   tft.setTextColor(TFT_WHITE, bg);
   tft.setTextDatum(TL_DATUM);
-  const char *mode = !g_info.policy_enabled ? "SIGN-ONLY"
-                     : g_info.approval      ? "POLICY+APPROVE"
-                                            : "POLICY";
-  tft.drawString(mode, 4, 3, F);
+  tft.drawString(g_info.approval ? "MODEL 1 +APPROVE" : g_info.label, 4, 3, F);
   tft.setTextDatum(TR_DATUM);
   tft.drawString(g_info.board, W - 4, 3, F);
   tft.setTextDatum(TL_DATUM);
@@ -71,7 +68,7 @@ static void draw_summary() {
   snprintf(buf, sizeof(buf), "Key  %s", sa);
   tft.drawString(buf, 4, y, F);
   y += LH;
-  if (g_info.policy_enabled) {
+  if (g_info.model >= 1) {
     uint8_t wei[32];
     size_t wl = 0;
     // decimal string -> big-endian bytes (small helper: base-10 accumulate)
@@ -91,6 +88,9 @@ static void draw_summary() {
     y += LH;
     snprintf(buf, sizeof(buf), "Max %s ETH  Allow %u", eth, (unsigned)g_info.allow_count);
     tft.drawString(buf, 4, y, F);
+  } else if (g_info.model == 0) {
+    tft.setTextColor(TFT_ORANGE, TFT_BLACK);
+    tft.drawString("Format checks only, no policy", 4, y, F);
   } else {
     tft.setTextColor(TFT_ORANGE, TFT_BLACK);
     tft.drawString("No checks: signs any bytes", 4, y, F);

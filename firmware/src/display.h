@@ -12,8 +12,9 @@ extern "C" {
 struct DisplayInfo {
   const char *board;
   const char *env;
+  const char *label;    // header text, e.g. "MODEL 0 FORMAT"
   const char *address;  // 0x-prefixed checksum address
-  bool policy_enabled;
+  int model;            // SIGNER_MODEL: -1 raw control, 0, 1
   bool approval;
   const char *chain_id;   // decimal
   const char *max_value;  // decimal wei

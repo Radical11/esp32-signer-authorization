@@ -2,7 +2,7 @@
 
     python host/run_eval.py --port COM5                 # real board
     python host/run_eval.py --port COM5 --repeat 5      # 5 timed runs per case
-    python host/run_eval.py --sim policy                # dry run, no hardware
+    python host/run_eval.py --sim m0                    # dry run of one configuration, no hardware
 
 Output: results/<timestamp>_<board>_<env>/
     results.csv   one row per (case, repetition): expected vs observed, verification, timings
@@ -28,7 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from signer_host import REPO_ROOT  # noqa: E402
 from signer_host.config import load_policy, load_test_key  # noqa: E402
-from signer_host.device import PHASES, check_device_matches_config, open_device  # noqa: E402
+from signer_host.device import (PHASES, build_identity, check_device_matches_config,  # noqa: E402
+                                device_config, open_device, print_identity)
+from signer_host.reference import CONFIGS  # noqa: E402
 from signer_host.verify import verify  # noqa: E402
 
 CASES = REPO_ROOT / "testcases" / "cases.jsonl"
@@ -39,7 +41,9 @@ def git_commit() -> str:
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT,
                              capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=REPO_ROOT,
+        # Saved runs and generated result pages do not change what was measured.
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", ".", ":!results", ":!docs/results"],
+                               cwd=REPO_ROOT,
                                capture_output=True, text=True).stdout.strip()
         return out + ("-dirty" if dirty else "")
     except Exception:
@@ -102,7 +106,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", help="serial port, e.g. COM5")
     ap.add_argument("--baud", type=int, default=115200)
-    ap.add_argument("--sim", choices=["policy", "signonly"], help="use the Python simulator instead of a board")
+    ap.add_argument("--sim", choices=list(CONFIGS), help="use the Python simulator instead of a board")
     ap.add_argument("--cases", type=Path, default=CASES)
     ap.add_argument("--repeat", type=int, default=1, help="timed repetitions per case")
     ap.add_argument("--category", action="append", help="only these categories (repeatable)")
@@ -116,7 +120,9 @@ def main() -> None:
     problems = check_device_matches_config(info, policy, key)
     if problems:
         sys.exit("device does not match config/:\n  - " + "\n  - ".join(problems))
-    config = "policy" if info["policy_enabled"] else "signonly"
+    config = device_config(info)
+    ident = build_identity(info)
+    print_identity(ident)
     if info.get("approval"):
         print("NOTE: approval build - press BOOT on the board for every permitted request.")
 
@@ -169,7 +175,7 @@ def main() -> None:
     summary.update(config=config, board=info["board"], env=info["env"], cases=len(cases), repeat=a.repeat)
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     (out_dir / "env.json").write_text(json.dumps({
-        "device": info, "host": host_env(), "cases_file": str(a.cases.relative_to(REPO_ROOT)),
+        "device": info, "build": ident, "host": host_env(), "cases_file": str(a.cases.relative_to(REPO_ROOT)),
         "started": stamp, "duration_s": round(time.time() - t0, 1), "note": a.note,
         "simulated": bool(a.sim)}, indent=2))
 

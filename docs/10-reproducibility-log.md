@@ -1,8 +1,24 @@
 # 10 · Reproducibility log
 
-`run_eval.py` and `bench.py` write `env.json` next to every result: board, chip revision, CPU MHz,
-ESP-IDF and Arduino versions, firmware version and build time, host Python and package versions, and
-the git commit (with `-dirty` when uncommitted). Record what those files cannot see here, one row per session.
+`run_eval.py`, `bench.py` and `demo.py` write `env.json` / `demo.json` next to every result: board, chip
+revision, CPU MHz, ESP-IDF and Arduino versions, host Python and package versions, the host git commit,
+and the **build identity** reported by the device. Record what those files cannot see here, one row per
+session.
+
+## Build identity
+
+| Field (`INFO`) | Meaning | Set by |
+|---|---|---|
+| `env` | PlatformIO environment, e.g. `esp32_m0` | `-DBUILD_ENV=$PIOENV` |
+| `config`, `model`, `fee_cap` | configuration name used in `cases.jsonl`, `SIGNER_MODEL`, fee cap enforced | build flags |
+| `git` | source commit of the build, `-dirty` if `firmware/` or `config/` had uncommitted changes | `firmware/scripts/build_id.py` |
+| `elf_sha256` | SHA-256 of the exact `firmware.elf` that was flashed (stored in the app descriptor) | `firmware/scripts/elf_sha.py` |
+| `policy.id` | first 16 hex of SHA-256 over the canonical policy values | `host/gen_policy_header.py` |
+
+Before every run the host refuses to start if the configuration, test key or policy differs from
+`config/`, and reports whether `elf_sha256` equals the SHA-256 of
+`firmware/.pio/build/<env>/firmware.elf` ("matches the local build"). Final measurements use a clean
+commit: `git` without `-dirty` and a matching local build.
 
 ## Fixed software versions
 
@@ -13,15 +29,16 @@ the git commit (with `-dirty` when uncommitted). Record what those files cannot 
 | trezor-crypto | trezor-firmware `core/v2.13.1` (4289e23b) | `firmware/lib/trezor_crypto/VERSION` |
 | TFT_eSPI | 2.5.43 | `firmware/platformio.ini` |
 | Unity | 2.6.1 | installed by `pio test` |
-| Corpus | seed 291, 300 fuzz cases | `host/gen_cases.py` |
+| Corpus | seed 291, 300 fuzz cases, 418 cases | `host/gen_cases.py` |
+| Policy | id `6fc1bd41c72514e6` | `config/policy.json` |
 
 ## Hardware inventory
 
 | Board | Marking / seller | MAC (`esptool.py chip_id`) | USB bridge | Notes |
 |---|---|---|---|---|
-| ESP32 DevKit V1 | | | CP2102 / CH340 | |
-| ESP32-S3 Super Mini | | | native | |
-| TFT | controller: ____ size: ____ | | | |
+| ESP32 DevKit V1 | ESP32-D0WD (WROOM-32) | | CP2102 (COM6 on the main laptop) | primary board |
+| ESP32-S3 Super Mini | ESP32-S3FH4R2 | | native | replication |
+| TFT | controller: ILI9341, size: 2.4" 240×320 "TFT SPI 240X320 V1.3" | | | J1 open, VCC from 5 V |
 
 ## Session log
 

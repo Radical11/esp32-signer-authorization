@@ -65,14 +65,15 @@ and keeps the Arduino loop stack (8 KB) out of the measurement.
 
 | Flag | Values | Effect |
 |---|---|---|
-| `POLICY_ENABLED` | 0 / 1 | 0 compiles the signing-only pipeline: no parser, no policy |
+| `SIGNER_MODEL` | -1 / 0 / 1 | -1 raw control (no parser), 0 Model 0 (parser + scope), 1 Model 1 (+ policy) |
+| `FEE_CAP` | 0 / 1 | 1 enforces `max_fee_wei` from `config/policy.json` (Model 1 fee ablation) |
 | `APPROVAL_MODE` | 0 / 1 | 1 adds the TFT + BOOT-button confirmation after the policy |
 | `HAS_DISPLAY` | 0 / 1 | 0 replaces display calls with stubs |
 | `USE_PRECOMPUTED_CP` | 1 | trezor-crypto base-point table |
 | `SC_MAX_TX_BYTES` | 1024 | largest accepted request |
 
-All are set in `firmware/platformio.ini`. Because `POLICY_ENABLED` is a compile-time switch, the size
-difference between `*_signonly` and `*_policy` is the true code cost of the checks.
+All are set in `firmware/platformio.ini`. Because `SIGNER_MODEL` is a compile-time switch, the size
+differences between `*_raw`, `*_m0` and `*_m1_nofee` are the true code cost of the parser and the policy.
 
 ## Host modules
 
