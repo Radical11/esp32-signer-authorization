@@ -23,7 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_eval import host_env  # noqa: E402
 from signer_host import REPO_ROOT  # noqa: E402
 from signer_host.config import load_policy, load_test_key  # noqa: E402
-from signer_host.device import PHASES, check_device_matches_config, open_device  # noqa: E402
+from signer_host.device import (PHASES, build_identity, check_device_matches_config,  # noqa: E402
+                                device_config, open_device, print_identity)
+from signer_host.reference import CONFIGS  # noqa: E402
 
 # Representative requests: where in the pipeline each one stops.
 BENCH_CASES = [
@@ -42,7 +44,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port")
     ap.add_argument("--baud", type=int, default=115200)
-    ap.add_argument("--sim", choices=["policy", "signonly"])
+    ap.add_argument("--sim", choices=list(CONFIGS))
     ap.add_argument("--n", type=int, default=200, help="repetitions per case (max 1000)")
     ap.add_argument("--cases", type=Path, default=REPO_ROOT / "testcases" / "cases.jsonl")
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "results")
@@ -58,6 +60,9 @@ def main() -> None:
         sys.exit("device does not match config/:\n  - " + "\n  - ".join(problems))
     if info.get("approval"):
         print("NOTE: BENCH never waits for approval; approval builds bench like policy builds.")
+    config = device_config(info)
+    ident = build_identity(info)
+    print_identity(ident)
 
     out_dir = a.out / f"{datetime.now():%Y%m%d-%H%M%S}_{info['board']}_{info['env']}_bench"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -70,7 +75,7 @@ def main() -> None:
         for p in PHASES:
             st = b["cyc"][p]
             rows.append({
-                "board": info["board"], "env": info["env"], "policy_enabled": info["policy_enabled"],
+                "board": info["board"], "env": info["env"], "config": config,
                 "case_id": cid, "description": desc, "len": len(raw), "n": b["n"],
                 "status": b["status"], "reason": b["reason"], "phase": p,
                 **{f"cyc_{k}": st[k] for k in ("min", "med", "mean", "p95", "max")},
@@ -88,7 +93,7 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    (out_dir / "env.json").write_text(json.dumps({"device": info, "host": host_env(), "n": a.n,
+    (out_dir / "env.json").write_text(json.dumps({"device": info, "build": ident, "host": host_env(), "n": a.n,
                                                   "mem_before": mem_before, "note": a.note,
                                                   "simulated": bool(a.sim)}, indent=2))
     print(f"wrote {out_dir / 'bench.csv'}")

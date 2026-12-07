@@ -1,6 +1,10 @@
 // Request pipeline: [parse -> policy -> (approval)] -> keccak256 -> ECDSA sign.
-// Built with POLICY_ENABLED=0 it is the signing-only baseline: it hashes and
-// signs any non-empty input up to SC_MAX_TX_BYTES without looking inside.
+//
+// SIGNER_MODEL selects the experimental configuration (docs/00-overview.md):
+//   -1  raw control  hashes and signs any non-empty input up to SC_MAX_TX_BYTES
+//    0  Model 0      strict EIP-1559 native-transfer format + scope checks, then sign
+//    1  Model 1      Model 0 + device policy (chain, recipients, max value, fee cap*)
+// * the fee cap is enforced only when the policy has it enabled (build flag FEE_CAP).
 #ifndef SC_PIPELINE_H
 #define SC_PIPELINE_H
 
@@ -10,9 +14,11 @@
 #include "sc_types.h"
 #include "tx1559.h"
 
-#ifndef POLICY_ENABLED
-#define POLICY_ENABLED 1
+#ifndef SIGNER_MODEL
+#define SIGNER_MODEL 1
 #endif
+#define SC_PARSE_ENABLED (SIGNER_MODEL >= 0)
+#define SC_POLICY_ENABLED (SIGNER_MODEL >= 1)
 
 #ifdef __cplusplus
 extern "C" {
@@ -32,7 +38,7 @@ typedef uint32_t (*sc_clock_fn)(void);
 typedef sc_reason_t (*sc_approve_fn)(const sc_tx1559_t *tx, void *ctx);
 
 typedef struct {
-  const sc_policy_t *policy;  // used only when POLICY_ENABLED
+  const sc_policy_t *policy;  // used only when SC_POLICY_ENABLED
   const uint8_t *priv_key;    // 32 bytes, TEST KEY ONLY
   sc_clock_fn clock_us;       // optional
   sc_clock_fn clock_cycles;   // optional

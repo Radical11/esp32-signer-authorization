@@ -1,0 +1,264 @@
+{
+  "outcomes_by_category": {
+    "permitted": {
+      "SIGNED": 38
+    },
+    "fee_risk": {
+      "SIGNED": 3
+    },
+    "disallowed": {
+      "SIGNED": 22
+    },
+    "malformed": {
+      "MALFORMED": 41
+    },
+    "unsupported": {
+      "UNSUPPORTED": 14
+    },
+    "fuzz": {
+      "MALFORMED": 219,
+      "UNSUPPORTED": 20,
+      "SIGNED": 61
+    }
+  },
+  "metrics": {
+    "permitted_acceptance": {
+      "count": 38,
+      "of": 38,
+      "rate": 1.0
+    },
+    "false_rejection": {
+      "count": 0,
+      "of": 38,
+      "rate": 0.0
+    },
+    "disallowed_signed": {
+      "count": 22,
+      "of": 22,
+      "rate": 1.0
+    },
+    "fee_risk_signed": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0
+    },
+    "malformed_signed": {
+      "count": 0,
+      "of": 41,
+      "rate": 0.0
+    },
+    "unsupported_signed": {
+      "count": 0,
+      "of": 14,
+      "rate": 0.0
+    },
+    "fuzz_signed": {
+      "count": 61,
+      "of": 300,
+      "rate": 0.20333333333333334
+    },
+    "oracle_mismatches": 0,
+    "verification_failures": 0,
+    "transport_errors": 0
+  },
+  "timing_by_category": {
+    "disallowed": {
+      "parse": {
+        "median_us": 69,
+        "p95_us": 78,
+        "max_us": 91,
+        "n": 110
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 110
+      },
+      "hash": {
+        "median_us": 130,
+        "p95_us": 139,
+        "max_us": 170,
+        "n": 110
+      },
+      "sign": {
+        "median_us": 32585,
+        "p95_us": 34274,
+        "max_us": 34356,
+        "n": 110
+      },
+      "total": {
+        "median_us": 32805,
+        "p95_us": 34480,
+        "max_us": 34564,
+        "n": 110
+      }
+    },
+    "fee_risk": {
+      "parse": {
+        "median_us": 73,
+        "p95_us": 85,
+        "max_us": 86,
+        "n": 15
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 15
+      },
+      "hash": {
+        "median_us": 166,
+        "p95_us": 167,
+        "max_us": 174,
+        "n": 15
+      },
+      "sign": {
+        "median_us": 32894,
+        "p95_us": 34270,
+        "max_us": 34325,
+        "n": 15
+      },
+      "total": {
+        "median_us": 33122,
+        "p95_us": 34497,
+        "max_us": 34562,
+        "n": 15
+      }
+    },
+    "fuzz": {
+      "parse": {
+        "median_us": 19,
+        "p95_us": 69,
+        "max_us": 77,
+        "n": 1500
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 1500
+      },
+      "hash": {
+        "median_us": 0,
+        "p95_us": 162,
+        "max_us": 198,
+        "n": 1500
+      },
+      "sign": {
+        "median_us": 0,
+        "p95_us": 34203,
+        "max_us": 34437,
+        "n": 1500
+      },
+      "total": {
+        "median_us": 19,
+        "p95_us": 34405,
+        "max_us": 34652,
+        "n": 1500
+      }
+    },
+    "malformed": {
+      "parse": {
+        "median_us": 23,
+        "p95_us": 33,
+        "max_us": 44,
+        "n": 205
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 205
+      },
+      "hash": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 205
+      },
+      "sign": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 205
+      },
+      "total": {
+        "median_us": 23,
+        "p95_us": 33,
+        "max_us": 44,
+        "n": 205
+      }
+    },
+    "permitted": {
+      "parse": {
+        "median_us": 65,
+        "p95_us": 74,
+        "max_us": 89,
+        "n": 190
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 190
+      },
+      "hash": {
+        "median_us": 134,
+        "p95_us": 170,
+        "max_us": 186,
+        "n": 190
+      },
+      "sign": {
+        "median_us": 32543,
+        "p95_us": 34221,
+        "max_us": 34364,
+        "n": 190
+      },
+      "total": {
+        "median_us": 32745,
+        "p95_us": 34421,
+        "max_us": 34583,
+        "n": 190
+      }
+    },
+    "unsupported": {
+      "parse": {
+        "median_us": 20,
+        "p95_us": 37,
+        "max_us": 37,
+        "n": 70
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 70
+      },
+      "hash": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 70
+      },
+      "sign": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 70
+      },
+      "total": {
+        "median_us": 20,
+        "p95_us": 37,
+        "max_us": 37,
+        "n": 70
+      }
+    }
+  },
+  "stack_peak_max": 1680,
+  "config": "m0",
+  "board": "esp32-devkit-v1",
+  "env": "esp32_m0",
+  "cases": 418,
+  "repeat": 5
+}

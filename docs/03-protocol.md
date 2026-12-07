@@ -17,15 +17,18 @@
 
 ### `INFO`
 ```json
-{"fw":"0.1.0","board":"esp32-devkit-v1","env":"esp32_policy","chip":"ESP32-D0WDQ6","chip_rev":1,
- "cpu_mhz":240,"sdk":"v4.4.7-…","arduino":"2.0.17","built":"Dec  5 2026 21:47:12",
+{"fw":"0.2.0","board":"esp32-devkit-v1","env":"esp32_m1_nofee","config":"m1_nofee","model":1,
+ "fee_cap":false,"git":"<12 hex>[-dirty]","elf_sha256":"<64 hex>","chip":"ESP32-D0WDQ6","chip_rev":1,
+ "cpu_mhz":240,"sdk":"v4.4.7-…","arduino":"2.0.17","built":"Dec  6 2026 21:47:12",
  "policy_enabled":true,"approval":false,"display":true,"max_tx_bytes":1024,
  "address":"0xB81eDd8aae0dbCAd14678014fA26DA6FA56353fA",
- "policy":{"chain_id":"11155111","max_value_wei":"100000000000000000","max_fee_wei":null,
-           "allow":["0x73EA…528F","0xFDb8…f51b","0xC23A…822a"]}}
+ "policy":{"id":"6fc1bd41c72514e6","chain_id":"11155111","max_value_wei":"100000000000000000",
+           "max_fee_wei":null,"allow":["0x73EA…528F","0xFDb8…f51b","0xC23A…822a"]}}
 ```
-`policy` is `null` in signing-only builds. The host refuses to run if the address or policy differs from
-`config/`.
+`config` names the configuration (`raw`, `m0`, `m1_nofee`, …) whose expected outcomes the host uses.
+`policy` is `null` when no policy is applied (`raw`, `m0`). `max_fee_wei` is the configured fee bound
+(or `null`); `fee_cap` says whether this build enforces it. The host refuses to run if the configuration,
+address or policy differs from `config/` (see [10](10-reproducibility-log.md) for `git` and `elf_sha256`).
 
 ### `SIGN <hex>`
 Signed:

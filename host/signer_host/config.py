@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,7 +20,7 @@ class Policy:
     chain_id: int
     allowlist: tuple[bytes, ...]  # 20-byte addresses
     max_value_wei: int
-    max_fee_wei: int | None  # None = fee cap disabled (base policy)
+    max_fee_wei: int | None  # fee-exposure bound; None = no bound configured
 
     def summary(self) -> dict:
         return {
@@ -28,6 +29,12 @@ class Policy:
             "max_value_wei": str(self.max_value_wei),
             "max_fee_wei": None if self.max_fee_wei is None else str(self.max_fee_wei),
         }
+
+    @property
+    def policy_id(self) -> str:
+        """Short fingerprint of the policy values, compiled into the firmware and checked by the host."""
+        canon = json.dumps(self.summary(), sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(canon.encode()).hexdigest()[:16]
 
 
 @dataclass(frozen=True)
