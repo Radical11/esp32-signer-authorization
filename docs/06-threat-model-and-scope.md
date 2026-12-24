@@ -25,16 +25,16 @@ A **compromised host** that fully controls the USB serial link. It can:
 | Topic | Why |
 |---|---|
 | Physical key extraction, glitching, side channels | no secure element; ESP32 flash encryption / secure boot are not enabled |
-| Effects of smart-contract calls | calldata is rejected as unsupported |
-| Human verification | the display and approval are a separate stretch configuration |
+| Effects of smart-contract calls | calldata is unsupported, except ERC-20 `approve` to one test token in Model 2; what the token contract does is not evaluated |
+| Human verification | the display and BOOT-button approval are optional demo features, not timed configurations |
 | Production key management | the key is public and compiled in |
 | Network-level replay protection | nonces are not tracked (see [05](05-policy.md)) |
 
 ## What the evaluation can and cannot claim
 
-It **can** show, for the defined scope and corpus, whether the policy build signs any disallowed,
-malformed or unsupported request, whether it rejects any permitted one, and what that costs in time and
-memory on two ESP32 variants.
+It **can** show, for the defined scope, rules and corpus, which requests each configuration (Model 0,
+Model 1 with and without the fee cap, Model 2) signs, whether any permitted request is refused, and what
+each configuration costs in time, memory and flash on the measured ESP32 DevKit.
 
 It **cannot** show resistance to physical attacks, completeness of the corpus (no finite test set
 proves a parser correct), or the safety of an allowlisted recipient.
@@ -44,6 +44,6 @@ proves a parser correct), or the safety of an allowlisted recipient.
 - **RNG.** Without Wi-Fi/BT active, the ESP32 RNG is not a true RNG. Here it only blinds the nonce
   inversion; the nonce itself is deterministic (RFC6979), so signatures do not depend on it.
 - **Stateless policy.** Repeated in-policy requests are all signed.
-- **Fee exposure** under the base policy (`fee_risk` category).
+- **Fee exposure** when the fee cap is off (`m1_nofee`, `fee_risk` category).
 - **Timing.** Rejection paths are much faster than signing, so a host can tell outcomes apart by timing.
   The host already learns the outcome from the response, so this leaks nothing new in this model.

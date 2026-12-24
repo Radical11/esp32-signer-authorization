@@ -2,11 +2,13 @@
 
 BACSE291 Innovative Design Project, VIT Vellore, 2026-27.
 
-An ESP32 receives **unsigned EIP-1559 (type-2) transactions** from a host computer over USB serial. It
-parses the bytes itself, checks them against a **policy stored on the device** (allowed chain, allowed
-recipients, maximum value), and signs only the requests that pass, using a **public test key**. A Python
-harness on the host generates test requests, verifies every signature independently, and measures how much
-time, memory and flash the checks cost compared with a signing-only build.
+An ESP32 receives **unsigned EIP-1559 (type-2) transactions** from a host computer over USB serial,
+checks them, and signs only what its configuration allows, using a **public test key**. Three
+configurations are compared on the same board ([plan](docs/project/plan.md), [models](docs/00-overview.md#models)):
+**Model 0** validates the transaction format, **Model 1** adds a device-stored policy (chain, recipients,
+maximum value, fee bound), and **Model 2** adds bounded ERC-20 approvals. A Python harness generates test
+requests, verifies every signature independently, and measures what each configuration signs and what it
+costs in time, memory and flash.
 
 ```
 host (Python)                         ESP32 (firmware)
@@ -35,26 +37,32 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r host/requirements.txt
 .venv\Scripts\python host/gen_policy_header.py      # config/*.json -> firmware headers
 cd firmware
-..\.venv\Scripts\pio run                            # builds the 4 default envs
-..\.venv\Scripts\pio run -e esp32_policy -t upload  # flash the DevKit (COM port auto-detected)
+..\.venv\Scripts\pio run                            # builds the default envs
+..\.venv\Scripts\pio run -e esp32_m0 -t upload      # flash Model 0 to the DevKit (port auto-detected)
 cd ..
-.venv\Scripts\python host/run_eval.py --port COM5   # run the corpus, verify every signature
-.venv\Scripts\python host/bench.py --port COM5      # on-device timing + stack
+.venv\Scripts\python host/demo.py --port COM6       # build identity + one permitted, one disallowed request
+.venv\Scripts\python host/run_eval.py --port COM6   # run the corpus, verify every signature
+.venv\Scripts\python host/bench.py --port COM6      # on-device timing + stack
 .venv\Scripts\python host/collect_sizes.py          # flash / RAM of every build
 .venv\Scripts\python host/analyze.py                # -> docs/results/README.md + figures
 ```
 
-No board yet? `python host/run_eval.py --sim policy` dry-runs the harness against a Python simulator.
+No board yet? `python host/run_eval.py --sim m0` (or `raw`, `m1_nofee`) dry-runs the harness against a Python simulator.
 Simulator output is not a measurement and is labelled as such.
 
 ## Build matrix
 
-| env | board | what it is |
+| env (DevKit / S3) | configuration | what it is |
 |---|---|---|
-| `esp32_signonly`, `s3_signonly` | DevKit / S3 | baseline: hashes and signs any non-empty input |
-| `esp32_policy`, `s3_policy` | DevKit / S3 | parser + scope + policy checks before signing |
-| `esp32_approval`, `s3_approval` | DevKit / S3 | stretch: policy + BOOT-button approval on the TFT |
-| `esp32_test`, `s3_test` | DevKit / S3 | Unity tests on the board (`pio test -e esp32_test`) |
+| `esp32_m0`, `s3_m0` | Model 0 | strict EIP-1559 native-transfer format + scope checks, then sign |
+| `esp32_m1_nofee`, `s3_m1_nofee` | Model 1, fee cap off | Model 0 + chain, recipient allowlist, maximum value |
+| `esp32_m1`, `esp32_m2` | Model 1 fee cap on, Model 2 | added for Review 2 |
+| `esp32_raw`, `s3_raw` | raw control | hashes and signs any non-empty input (supplemental) |
+| `esp32_m1_approval`, `s3_m1_approval` | demo | Model 1 + BOOT-button approval on the TFT |
+| `esp32_test`, `s3_test` | Model 1 | Unity tests on the board (`pio test -e esp32_test`) |
+
+Every build reports its configuration, source commit and ELF SHA-256 in `INFO`; the host checks them
+before each run ([10](docs/10-reproducibility-log.md#build-identity)).
 
 ## Repository layout
 
@@ -87,20 +95,15 @@ docs/              design, protocol, test plan, measurement method, results
 | 09 | [Results (generated)](docs/results/README.md) |
 | 10 | [Reproducibility log](docs/10-reproducibility-log.md) |
 | 11 | [Report / paper outline](docs/11-report-outline.md) |
+| — | [Project plan](docs/project/plan.md) and review handouts: [Review 1](docs/project/review-1.md), [Review 2](docs/project/review-2.md), [Review 3](docs/project/review-3.md) |
 
-## Milestones
+## Milestones (review gates from the plan)
 
-| | Milestone | Status |
+| Review | Evidence | Status |
 |---|---|---|
-| M0 | Toolchain + crypto library bring-up (all envs build, Unity tests pass on board) | done (DevKit); S3 pending |
-| M1 | Signing-only firmware + host verification | done (DevKit); S3 pending |
-| M2 | Strict parser + classification + unit tests | done (DevKit); S3 pending |
-| M3 | Policy build generated from `config/policy.json` | done |
-| M4 | Corpus (418 cases) + oracle + `run_eval.py` | done (simulator-checked) |
-| M5 | `BENCH`, size collection, `analyze.py` | done (DevKit data in docs/results); S3 pending |
-| M6 | TFT status display | done (ILI9341 2.4" on DevKit) |
-| M7 | Approval stretch build | code done, needs board run |
-| M8 | Results + report | after M1–M7 runs |
+| Review 1 - design and baseline | research question, scope, Model 0–2 definitions, test plan, verified Model 0 signature on the DevKit | see [Review 1](docs/project/review-1.md) |
+| Review 2 - integration | Model 0 vs 1 on shared transfers, fee cap off/on, initial Model 2, preliminary time/RAM/flash | pending |
+| Review 3 - final | live demo (simulated club treasury), final tables and figures, paper draft, reproducibility package | pending |
 
 ## Suggested work split (4 people)
 

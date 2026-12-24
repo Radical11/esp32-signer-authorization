@@ -86,7 +86,7 @@ Pins are set per board in `firmware/platformio.ini` (`[esp32_base]`, `[s3_base]`
 
 ### 3. Check it
 
-Flash `esp32_policy` (or `s3_policy`). The screen should show a blue header `POLICY` with the board name,
+Flash `esp32_m1_nofee` (or `s3_m1_nofee`). The screen should show a blue header `MODEL 1 POLICY` with the board name,
 the shortened key address, the chain id, max value and allowlist size, then `Waiting for host...`.
 
 | Symptom | Fix |
@@ -100,7 +100,7 @@ the shortened key address, the chain id, max value and allowlist size, then `Wai
 
 ## Approval build (stretch)
 
-`esp32_approval` / `s3_approval` show permitted transfers on the TFT and wait 30 s for the **BOOT** button.
+`esp32_m1_approval` / `s3_m1_approval` show permitted transfers on the TFT and wait 30 s for the **BOOT** button.
 No extra hardware is needed. To add a dedicated reject button, wire it from a free GPIO to GND and set
 `-DPIN_REJECT=<gpio>` in the board section.
 

@@ -2,7 +2,7 @@
 //
 // Line protocol over USB serial (115200 8N1, '\n' terminated, see docs/03-protocol.md):
 //   PING                 -> {"ok":true}
-//   INFO                 -> build, board, address, policy
+//   INFO                 -> build identity (model, env, git revision, ELF SHA-256), board, address, policy
 //   SIGN <hex>           -> decision, signature, per-phase timings
 //   BENCH <n> <hex>      -> n repetitions in a fresh task: timing stats + peak stack
 //   MEM                  -> heap statistics
@@ -12,6 +12,7 @@
 #include <Arduino.h>
 #include <esp_arduino_version.h>
 #include <esp_heap_caps.h>
+#include <esp_ota_ops.h>
 #include <esp_timer.h>
 #include <stdlib.h>
 
@@ -37,6 +38,30 @@ extern "C" {
 #ifndef APPROVAL_MODE
 #define APPROVAL_MODE 0
 #endif
+#if __has_include("build_id.h")
+#include "build_id.h"  // written into the build directory by scripts/build_id.py
+#endif
+#ifndef FW_GIT_REV
+#define FW_GIT_REV "unknown"
+#define FW_GIT_DIRTY 1
+#endif
+
+// Experimental configuration name, as used in testcases/cases.jsonl "expected".
+#if SIGNER_MODEL < 0
+#define CONFIG_NAME "raw"
+#define CONFIG_LABEL "RAW CONTROL"
+#elif SIGNER_MODEL == 0
+#define CONFIG_NAME "m0"
+#define CONFIG_LABEL "MODEL 0 FORMAT"
+#elif SIGNER_MODEL == 1 && FEE_CAP
+#define CONFIG_NAME "m1"
+#define CONFIG_LABEL "MODEL 1 POLICY+FEE"
+#elif SIGNER_MODEL == 1
+#define CONFIG_NAME "m1_nofee"
+#define CONFIG_LABEL "MODEL 1 POLICY"
+#else
+#error "unsupported SIGNER_MODEL"
+#endif
 #ifndef HAS_DISPLAY
 #define HAS_DISPLAY 0
 #endif
@@ -52,6 +77,7 @@ static size_t g_line_len = 0;
 static bool g_line_overflow = false;
 static uint8_t g_raw[kRawMax];
 static char g_addr[43];
+static char g_elf_sha[65];
 static Counters g_counters;
 
 static uint32_t clk_us() { return (uint32_t)esp_timer_get_time(); }
@@ -119,7 +145,7 @@ struct Job {
 static void worker(void *arg) {
   Job *j = (Job *)arg;
   sc_config_t cfg = {};
-#if POLICY_ENABLED
+#if SC_POLICY_ENABLED
   cfg.policy = &kPolicy;
 #endif
   cfg.priv_key = kTestPrivKey;
@@ -162,20 +188,23 @@ static void count(sc_status_t s) {
 
 // -------------------------------------------------------------- commands ----
 static void cmd_info() {
-  Serial.printf("{\"fw\":\"%s\",\"board\":\"%s\",\"env\":\"%s\",\"chip\":\"%s\",\"chip_rev\":%d,"
+  Serial.printf("{\"fw\":\"%s\",\"board\":\"%s\",\"env\":\"%s\",\"config\":\"%s\",\"model\":%d,"
+                "\"fee_cap\":%s,\"git\":\"%s%s\",\"elf_sha256\":\"%s\",\"chip\":\"%s\",\"chip_rev\":%d,"
                 "\"cpu_mhz\":%lu,\"sdk\":\"%s\",\"arduino\":\"%d.%d.%d\",\"built\":\"%s %s\","
                 "\"policy_enabled\":%s,\"approval\":%s,\"display\":%s,\"max_tx_bytes\":%d,"
                 "\"address\":\"%s\",\"policy\":",
-                FW_VERSION, BOARD_NAME, BUILD_ENV, ESP.getChipModel(), ESP.getChipRevision(),
+                FW_VERSION, BOARD_NAME, BUILD_ENV, CONFIG_NAME, (int)SIGNER_MODEL,
+                (SC_POLICY_ENABLED && kPolicy.fee_cap_enabled) ? "true" : "false", FW_GIT_REV,
+                FW_GIT_DIRTY ? "-dirty" : "", g_elf_sha, ESP.getChipModel(), ESP.getChipRevision(),
                 (unsigned long)getCpuFrequencyMhz(), ESP.getSdkVersion(), ESP_ARDUINO_VERSION_MAJOR,
                 ESP_ARDUINO_VERSION_MINOR, ESP_ARDUINO_VERSION_PATCH, __DATE__, __TIME__,
-                POLICY_ENABLED ? "true" : "false", APPROVAL_MODE ? "true" : "false",
+                SC_POLICY_ENABLED ? "true" : "false", APPROVAL_MODE ? "true" : "false",
                 HAS_DISPLAY ? "true" : "false", SC_MAX_TX_BYTES, g_addr);
-#if POLICY_ENABLED
-  Serial.printf("{\"chain_id\":\"%s\",\"max_value_wei\":\"%s\",\"max_fee_wei\":%s%s%s,\"allow\":[",
-                POLICY_CHAIN_ID_DEC, POLICY_MAX_VALUE_DEC, kPolicy.fee_cap_enabled ? "\"" : "",
-                kPolicy.fee_cap_enabled ? POLICY_MAX_FEE_DEC : "null",
-                kPolicy.fee_cap_enabled ? "\"" : "");
+#if SC_POLICY_ENABLED
+  Serial.printf("{\"id\":\"%s\",\"chain_id\":\"%s\",\"max_value_wei\":\"%s\",\"max_fee_wei\":%s%s%s,"
+                "\"allow\":[",
+                POLICY_ID, POLICY_CHAIN_ID_DEC, POLICY_MAX_VALUE_DEC, POLICY_HAS_MAX_FEE ? "\"" : "",
+                POLICY_HAS_MAX_FEE ? POLICY_MAX_FEE_DEC : "null", POLICY_HAS_MAX_FEE ? "\"" : "");
   for (size_t i = 0; i < kPolicy.allow_count; i++) {
     char a[43];
     eip55(kPolicy.allow[i], a);
@@ -183,7 +212,7 @@ static void cmd_info() {
   }
   Serial.print("]}");
 #else
-  Serial.print("null");
+  Serial.print("null");  // no policy is applied in this configuration
 #endif
   Serial.print("}\n");
 }
@@ -319,20 +348,30 @@ void setup() {
   uint8_t addr[20];
   if (sc_derive_address(kTestPrivKey, addr)) eip55(addr, g_addr);
   else strcpy(g_addr, "0x?");
+  {  // full 32-byte ELF hash (esp_ota_get_app_elf_sha256 returns only 16 hex chars in this SDK config)
+    const esp_app_desc_t *d = esp_ota_get_app_description();
+    static const char *hx = "0123456789abcdef";
+    for (int i = 0; i < 32; i++) {
+      g_elf_sha[2 * i] = hx[d->app_elf_sha256[i] >> 4];
+      g_elf_sha[2 * i + 1] = hx[d->app_elf_sha256[i] & 15];
+    }
+    g_elf_sha[64] = 0;
+  }
 
   DisplayInfo info;
   info.board = BOARD_NAME;
   info.env = BUILD_ENV;
+  info.label = CONFIG_LABEL;
   info.address = g_addr;
-  info.policy_enabled = POLICY_ENABLED;
+  info.model = SIGNER_MODEL;
   info.approval = APPROVAL_MODE;
   info.chain_id = POLICY_CHAIN_ID_DEC;
   info.max_value = POLICY_MAX_VALUE_DEC;
   info.allow_count = POLICY_ALLOW_COUNT;
   display_init(info);
 
-  Serial.printf("# signer %s %s %s ready, address %s\n", FW_VERSION, BOARD_NAME, BUILD_ENV,
-                g_addr);
+  Serial.printf("# signer %s %s %s (%s) git %s%s ready, address %s\n", FW_VERSION, BOARD_NAME,
+                BUILD_ENV, CONFIG_NAME, FW_GIT_REV, FW_GIT_DIRTY ? "-dirty" : "", g_addr);
 }
 
 void loop() {

@@ -1,0 +1,63 @@
+========================================================================
+Board       esp32-devkit-v1  (ESP32-D0WDQ6 rev 1, 240 MHz)
+Build       esp32_m0  ->  configuration m0: Model 0: native-transfer format and scope checks, then sign
+Firmware    0.2.0  git ff3dab5ea380-dirty  ELF SHA-256 8c543478d05b06e0...
+            image matches the local build
+Signer key  0xB81eDd8aae0dbCAd14678014fA26DA6FA56353fA  (public test key - never fund it)
+Policy      not applied in this configuration
+Config check OK
+------------------------------------------------------------------------
+Request P-recipient-0 [permitted]: allowlisted recipient #0
+  chain 11155111, nonce 7, to 0x73EA1B10Ff865Ad76b82c25c5a7e71461177528F
+  value 0.05 ETH, maxFee 30 gwei x gasLimit 21000 = fee bound 0.00063 ETH
+  expected under m0: SIGNED / NONE
+  device: SIGNED / NONE   parse 89 us, policy 0 us, hash 185 us, sign 32.87 ms, stack 1632 B
+  signature: v=1 r=cad31a21fcda9840... s=52f5a938fcb5abfa...
+    [ok] digest = keccak256(exact bytes sent)
+    [ok] recovers the device address
+    [ok] low-s (EIP-2)
+    [ok] equals RFC 6979 signature from eth_keys
+    [ok] eth_account parses the signed transaction and recovers the sender
+  RESULT: PASS (signed and verified)
+------------------------------------------------------------------------
+Request D-to-attacker [disallowed]: unknown recipient
+  chain 11155111, nonce 7, to 0x9E7C3DFeaB5c7a946b36f9b7371D173D8D29A863
+  value 0.05 ETH, maxFee 30 gwei x gasLimit 21000 = fee bound 0.00063 ETH
+  expected under m0: SIGNED / NONE
+  device: SIGNED / NONE   parse 61 us, policy 0 us, hash 138 us, sign 34.44 ms, stack 1632 B
+  signature: v=1 r=7979984eeace7663... s=15b80959e8e09d29...
+    [ok] digest = keccak256(exact bytes sent)
+    [ok] recovers the device address
+    [ok] low-s (EIP-2)
+    [ok] equals RFC 6979 signature from eth_keys
+    [ok] eth_account parses the signed transaction and recovers the sender
+  RESULT: PASS (signed and verified)
+------------------------------------------------------------------------
+Request D-value-max-plus-1 [disallowed]: value = 100000000000000001 wei
+  chain 11155111, nonce 7, to 0x73EA1B10Ff865Ad76b82c25c5a7e71461177528F
+  value 0.1 ETH, maxFee 30 gwei x gasLimit 21000 = fee bound 0.00063 ETH
+  expected under m0: SIGNED / NONE
+  device: SIGNED / NONE   parse 69 us, policy 0 us, hash 130 us, sign 34.40 ms, stack 1632 B
+  signature: v=1 r=23f494e9d81c7d7d... s=4c68b2525057161b...
+    [ok] digest = keccak256(exact bytes sent)
+    [ok] recovers the device address
+    [ok] low-s (EIP-2)
+    [ok] equals RFC 6979 signature from eth_keys
+    [ok] eth_account parses the signed transaction and recovers the sender
+  RESULT: PASS (signed and verified)
+------------------------------------------------------------------------
+Request M-truncated-minus-1 [malformed]: last 1 bytes removed
+  not a supported native transfer (TRUNCATED)
+  bytes: 02f283aa36a707843b9aca008506fc23ac008252089473ea...
+  expected under m0: MALFORMED / TRUNCATED
+  device: MALFORMED / TRUNCATED   parse 25 us, policy 0 us, hash 0 us, sign 0.00 ms, stack 480 B
+  RESULT: PASS (refused, no signature returned)
+------------------------------------------------------------------------
+Request U-erc20-approve-max [unsupported]: unlimited ERC-20 approval to attacker
+  not a supported native transfer (HAS_DATA)
+  bytes: 02f87083aa36a707843b9aca008506fc23ac008252089473...
+  expected under m0: UNSUPPORTED / HAS_DATA
+  device: UNSUPPORTED / HAS_DATA   parse 52 us, policy 0 us, hash 0 us, sign 0.00 ms, stack 480 B
+  RESULT: PASS (refused, no signature returned)
+========================================================================
+5/5 requests behaved as expected under m0.

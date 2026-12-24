@@ -34,7 +34,7 @@ config/policy.json ──host/gen_policy_header.py──► firmware/src/generat
 
 1. Edit `config/policy.json`.
 2. `python host/gen_policy_header.py`
-3. Rebuild and re-flash the policy builds.
+3. Rebuild and re-flash the Model 1 (and later Model 2) builds. The new `policy.id` shows up in `INFO`.
 4. `python host/gen_cases.py` and `python host/gen_test_vectors.py` to regenerate expected outcomes.
 
 The host never sends policy to the device (proposal §5). `INFO` reports the compiled-in policy, and

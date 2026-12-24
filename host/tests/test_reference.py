@@ -44,10 +44,38 @@ def test_rules(raw, reason):
     assert classify(raw, POL)[1] == reason
 
 
-def test_signonly_baseline_signs_anything_nonempty():
-    assert classify(BASE.with_(chain_id=1).unsigned(), POL, policy_enabled=False)[0] == Status.SIGNED
-    assert classify(b"\xff" * 5, POL, policy_enabled=False)[0] == Status.SIGNED
-    assert classify(b"", POL, policy_enabled=False)[1] == Reason.EMPTY
+def test_raw_control_signs_anything_nonempty():
+    assert classify(BASE.with_(chain_id=1).unsigned(), POL, "raw")[0] == Status.SIGNED
+    assert classify(b"\xff" * 5, POL, "raw")[0] == Status.SIGNED
+    assert classify(b"", POL, "raw")[1] == Reason.EMPTY
+
+
+@pytest.mark.parametrize("raw,reason", [
+    (BASE.with_(chain_id=1).unsigned(), Reason.NONE),               # policy is not applied ...
+    (BASE.with_(to=b"\x01" * 20).unsigned(), Reason.NONE),
+    (BASE.with_(value=POL.max_value_wei + 1).unsigned(), Reason.NONE),
+    (BASE.with_(data=b"\x01").unsigned(), Reason.HAS_DATA),         # ... but format and scope are
+    (BASE.unsigned() + b"\x00", Reason.TRAILING_BYTES),
+    (b"\xff" * 5, Reason.TX_TYPE),
+])
+def test_model0_checks_format_but_not_policy(raw, reason):
+    assert classify(raw, POL, "m0")[1] == reason
+
+
+def test_legacy_config_names_map_to_models():
+    raw = BASE.with_(chain_id=1).unsigned()
+    assert classify(raw, POL, "signonly") == classify(raw, POL, "raw")
+    assert classify(raw, POL, "policy") == classify(raw, POL, "m1_nofee")
+
+
+def test_corpus_records_every_config():
+    from signer_host.reference import CONFIGS
+    cases = [json.loads(x) for x in (REPO_ROOT / "testcases" / "cases.jsonl").read_text().splitlines()]
+    assert all(set(c["expected"]) == set(CONFIGS) for c in cases)
+    # Model 0 and Model 1 differ exactly on the in-scope requests the policy refuses.
+    differ = {c["id"] for c in cases if c["expected"]["m0"] != c["expected"]["m1_nofee"]}
+    refused = {c["id"] for c in cases if c["expected"]["m1_nofee"]["status"] == "REJECTED_POLICY"}
+    assert differ == refused
 
 
 def test_verify_accepts_good_and_rejects_tampered_signatures():

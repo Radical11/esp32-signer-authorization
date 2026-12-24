@@ -1,0 +1,20 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 1 tests
+Processing test_core in esp32_test environment
+--------------------------------------------------------------------------------
+Building & Uploading...
+Testing...
+If you don't see any output for the first 10 secs, please reset board (press reset button)
+test/test_core/test_main.cpp:136: test_keccak_empty	[PASSED]
+test/test_core/test_main.cpp:137: test_address_derivation	[PASSED]
+test/test_core/test_main.cpp:138: test_known_answer_signature	[PASSED]
+test/test_core/test_main.cpp:139: test_rlp_rules	[PASSED]
+test/test_core/test_main.cpp:140: test_u256_helpers	[PASSED]
+test/test_core/test_main.cpp:141: test_corpus_matches_oracle	[PASSED]
+--------------- esp32_test:test_core [PASSED] Took 9.91 seconds ---------------
+=================================== SUMMARY ===================================
+Environment    Test       Status    Duration
+-------------  ---------  --------  ------------
+esp32_test     test_core  PASSED    00:00:09.912
+================== 6 test cases: 6 succeeded in 00:00:09.912 ==================
+git 2c31e7c4bd1f, dirty firmware/config: []

@@ -1,6 +1,6 @@
 """Builds every firmware env and records flash / static RAM per build and per library.
 
-    python host/collect_sizes.py [--no-build] [--env esp32_policy ...]
+    python host/collect_sizes.py [--no-build] [--env esp32_m0 ...]
 
 Totals come from the ELF section headers; the per-library breakdown comes from
 the linker map (firmware/.pio/build/<env>/firmware.map, enabled in platformio.ini).
@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from signer_host import REPO_ROOT  # noqa: E402
 
 FW = REPO_ROOT / "firmware"
-ENVS = ["esp32_signonly", "esp32_policy", "esp32_approval", "s3_signonly", "s3_policy", "s3_approval"]
+ENVS = [f"{b}_{c}" for b in ("esp32", "s3") for c in ("raw", "m0", "m1_nofee", "m1_approval")]
 FLASH_SECTIONS = {".flash.text", ".flash.rodata", ".iram0.text", ".iram0.vectors", ".dram0.data",
                   ".flash.appdesc", ".rtc.text", ".rtc.data"}
 RAM_SECTIONS = {".dram0.data", ".dram0.bss", ".noinit"}

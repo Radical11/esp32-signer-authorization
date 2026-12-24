@@ -1,0 +1,241 @@
+{
+  "device": {
+    "fw": "0.2.0",
+    "board": "esp32-devkit-v1",
+    "env": "esp32_m0",
+    "config": "m0",
+    "model": 0,
+    "fee_cap": false,
+    "git": "2c31e7c4bd1f",
+    "elf_sha256": "a185117c892c44be64b33a90227858a4e9da34f546e3ee526f502d08eac53e61",
+    "chip": "ESP32-D0WDQ6",
+    "chip_rev": 1,
+    "cpu_mhz": 240,
+    "sdk": "v4.4.7-dirty",
+    "arduino": "2.0.17",
+    "built": "Dec  7 2026 20:53:50",
+    "policy_enabled": false,
+    "approval": false,
+    "display": true,
+    "max_tx_bytes": 1024,
+    "address": "0xB81eDd8aae0dbCAd14678014fA26DA6FA56353fA",
+    "policy": null
+  },
+  "build": {
+    "env": "esp32_m0",
+    "config": "m0",
+    "git": "2c31e7c4bd1f",
+    "elf_sha256": "a185117c892c44be64b33a90227858a4e9da34f546e3ee526f502d08eac53e61",
+    "local_elf": "firmware\\.pio\\build\\esp32_m0\\firmware.elf",
+    "local_elf_sha256": "a185117c892c44be64b33a90227858a4e9da34f546e3ee526f502d08eac53e61",
+    "local_build_match": true
+  },
+  "config": "m0",
+  "host": {
+    "python": "3.13.15",
+    "os": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "pyserial": "3.5",
+      "eth-account": "0.14.0",
+      "eth-keys": "0.8.0",
+      "eth-hash": "0.8.0",
+      "eth-utils": "6.0.0",
+      "rlp": "5.0.0",
+      "platformio": "6.2.0"
+    },
+    "git_commit": "2c31e7c"
+  },
+  "simulated": false,
+  "requests": [
+    {
+      "case_id": "P-recipient-0",
+      "category": "permitted",
+      "hex": "02f283aa36a707843b9aca008506fc23ac008252089473ea1b10ff865ad76b82c25c5a7e71461177528f87b1a2bc2ec5000080c0",
+      "expected": {
+        "status": "SIGNED",
+        "reason": "NONE"
+      },
+      "response": {
+        "status": "SIGNED",
+        "reason": "NONE",
+        "code": 0,
+        "len": 52,
+        "v": 1,
+        "r": "cad31a21fcda98407e43b2acfa756aae8aa671f34a797fa16c616885899191f6",
+        "s": "52f5a938fcb5abfa66bdac39a39bedac6973b7ba622fa338848f2e95ce39d5fd",
+        "digest": "904427e7647728cd373130ec011d4bfb3588dd55a352b8f21de57da4203f3521",
+        "us": {
+          "parse": 89,
+          "policy": 0,
+          "hash": 185,
+          "sign": 38963,
+          "total": 39237
+        },
+        "cyc": {
+          "parse": 20372,
+          "policy": 0,
+          "hash": 44565,
+          "sign": 9351057,
+          "total": 9415994
+        },
+        "stack_peak": 1632
+      },
+      "checks": {
+        "digest": true,
+        "recover": true,
+        "low_s": true,
+        "deterministic": true,
+        "eth_account": true
+      },
+      "pass": true
+    },
+    {
+      "case_id": "D-to-attacker",
+      "category": "disallowed",
+      "hex": "02f283aa36a707843b9aca008506fc23ac00825208949e7c3dfeab5c7a946b36f9b7371d173d8d29a86387b1a2bc2ec5000080c0",
+      "expected": {
+        "status": "SIGNED",
+        "reason": "NONE"
+      },
+      "response": {
+        "status": "SIGNED",
+        "reason": "NONE",
+        "code": 0,
+        "len": 52,
+        "v": 1,
+        "r": "7979984eeace76636b06fa56cc628fd22a209f4aefafaf068e6e9e1bb002bb5b",
+        "s": "15b80959e8e09d29d4a35ecc41eee5ac7f047d2071a2b1d6e20124149416f11b",
+        "digest": "8c5aa91f19c3440c0908f8deb559bfdbbc4534090ead25dbf5cdbc774330ea75",
+        "us": {
+          "parse": 69,
+          "policy": 0,
+          "hash": 150,
+          "sign": 40557,
+          "total": 40776
+        },
+        "cyc": {
+          "parse": 16515,
+          "policy": 0,
+          "hash": 36030,
+          "sign": 9733875,
+          "total": 9786420
+        },
+        "stack_peak": 1632
+      },
+      "checks": {
+        "digest": true,
+        "recover": true,
+        "low_s": true,
+        "deterministic": true,
+        "eth_account": true
+      },
+      "pass": true
+    },
+    {
+      "case_id": "D-value-max-plus-1",
+      "category": "disallowed",
+      "hex": "02f383aa36a707843b9aca008506fc23ac008252089473ea1b10ff865ad76b82c25c5a7e71461177528f88016345785d8a000180c0",
+      "expected": {
+        "status": "SIGNED",
+        "reason": "NONE"
+      },
+      "response": {
+        "status": "SIGNED",
+        "reason": "NONE",
+        "code": 0,
+        "len": 53,
+        "v": 1,
+        "r": "23f494e9d81c7d7db644ce3f47e8d7ff625fdb15136b5c5cceaf4fa988da310d",
+        "s": "4c68b2525057161bd6f543bc90f899865e644225d120d7ba4d4cff11b3e33b11",
+        "digest": "a20bf5766d106a77dbb21214b684b58440c57ee959036a4a66ed5b0da7e7927d",
+        "us": {
+          "parse": 73,
+          "policy": 0,
+          "hash": 146,
+          "sign": 40443,
+          "total": 40662
+        },
+        "cyc": {
+          "parse": 17478,
+          "policy": 0,
+          "hash": 35082,
+          "sign": 9706305,
+          "total": 9758865
+        },
+        "stack_peak": 1632
+      },
+      "checks": {
+        "digest": true,
+        "recover": true,
+        "low_s": true,
+        "deterministic": true,
+        "eth_account": true
+      },
+      "pass": true
+    },
+    {
+      "case_id": "M-truncated-minus-1",
+      "category": "malformed",
+      "hex": "02f283aa36a707843b9aca008506fc23ac008252089473ea1b10ff865ad76b82c25c5a7e71461177528f87b1a2bc2ec5000080",
+      "expected": {
+        "status": "MALFORMED",
+        "reason": "TRUNCATED"
+      },
+      "response": {
+        "status": "MALFORMED",
+        "reason": "TRUNCATED",
+        "code": 4,
+        "len": 51,
+        "us": {
+          "parse": 29,
+          "policy": 0,
+          "hash": 0,
+          "sign": 0,
+          "total": 29
+        },
+        "cyc": {
+          "parse": 6939,
+          "policy": 0,
+          "hash": 0,
+          "sign": 0,
+          "total": 6939
+        },
+        "stack_peak": 544
+      },
+      "checks": {},
+      "pass": true
+    },
+    {
+      "case_id": "U-erc20-approve-max",
+      "category": "unsupported",
+      "hex": "02f87083aa36a707843b9aca008506fc23ac008252089473ea1b10ff865ad76b82c25c5a7e71461177528f80b844095ea7b30000000000000000000000009e7c3dfeab5c7a946b36f9b7371d173d8d29a863ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc0",
+      "expected": {
+        "status": "UNSUPPORTED",
+        "reason": "HAS_DATA"
+      },
+      "response": {
+        "status": "UNSUPPORTED",
+        "reason": "HAS_DATA",
+        "code": 22,
+        "len": 115,
+        "us": {
+          "parse": 49,
+          "policy": 0,
+          "hash": 0,
+          "sign": 0,
+          "total": 49
+        },
+        "cyc": {
+          "parse": 11700,
+          "policy": 0,
+          "hash": 0,
+          "sign": 0,
+          "total": 11700
+        },
+        "stack_peak": 480
+      },
+      "checks": {},
+      "pass": true
+    }
+  ]
+}

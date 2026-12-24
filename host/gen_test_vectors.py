@@ -52,7 +52,7 @@ def main() -> None:
     entries = []
     for i, c in enumerate(hand + fuzz):
         b = bytes.fromhex(c["hex"])
-        reason = Reason[c["expected"]["policy"]["reason"]]
+        reason = Reason[c["expected"]["m1_nofee"]["reason"]]  # esp32_test builds Model 1, fee cap off
         lines.append(f"static const uint8_t kV{i}[] = {{{c_arr(b)}}};")
         entries.append(f'    {{"{c["id"]}", kV{i}, {len(b)}, {int(reason)}}},')
     lines += ["", "static const tvec_t kVectors[] = {", *entries, "};",

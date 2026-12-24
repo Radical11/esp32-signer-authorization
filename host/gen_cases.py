@@ -2,10 +2,13 @@
 
     python host/gen_cases.py [--fuzz 300] [--seed 291]
 
-Every hand-written case states the reason it is *intended* to trigger; the
-generator asserts that the reference oracle agrees, so the corpus checks the
-oracle and the oracle checks the corpus. Fuzz cases (seeded mutations) take
-their expected outcome from the oracle alone.
+Every hand-written case states the reason it is *intended* to trigger under
+Model 1 (m1_nofee); the generator asserts that the reference oracle agrees, so
+the corpus checks the oracle and the oracle checks the corpus. Fuzz cases
+(seeded mutations) take their expected outcome from the oracle alone. Each case
+records the expected outcome under every configuration in reference.CONFIGS.
+
+Categories are defined against the Model 1 policy:
 
 Categories
   permitted    in scope and allowed by the policy           -> SIGNED
@@ -33,7 +36,7 @@ from signer_host import REPO_ROOT  # noqa: E402
 from signer_host import encoding as enc  # noqa: E402
 from signer_host.codes import MAX_TX_BYTES, Reason  # noqa: E402
 from signer_host.config import load_policy  # noqa: E402
-from signer_host.reference import classify  # noqa: E402
+from signer_host.reference import CONFIGS, DEFAULT_CONFIG, classify  # noqa: E402
 
 GWEI = 10**9
 ETH = 10**18
@@ -51,33 +54,35 @@ def flip_bit(b: bytes, byte_i: int, bit: int) -> bytes:
 
 
 class Corpus:
-    def __init__(self, policy):
+    def __init__(self, policy, seed: int = 0):
         self.policy = policy
+        self.seed = seed
         self.cases: list[dict] = []
         self.ids: set[str] = set()
 
     def add(self, cid: str, category: str, intended: Reason | None, raw: bytes, desc: str) -> None:
         assert cid not in self.ids, cid
         self.ids.add(cid)
-        st_p, r_p = classify(raw, self.policy, policy_enabled=True)
-        st_s, r_s = classify(raw, self.policy, policy_enabled=False)
-        if intended is not None and r_p != intended:
-            raise AssertionError(f"{cid}: intended {intended.name}, oracle says {r_p.name}")
+        expected = {}
+        for name in CONFIGS:
+            st, r = classify(raw, self.policy, name)
+            expected[name] = {"status": st.name, "reason": r.name}
+        got = expected[DEFAULT_CONFIG]["reason"]
+        if intended is not None and got != intended.name:
+            raise AssertionError(f"{cid}: intended {intended.name}, oracle says {got}")
         self.cases.append({
             "id": cid,
             "category": category,
             "description": desc,
+            "provenance": f"gen_cases.py fuzz seed={self.seed}" if category == "fuzz" else "gen_cases.py hand-written",
             "len": len(raw),
             "hex": raw.hex(),
-            "expected": {
-                "policy": {"status": st_p.name, "reason": r_p.name},
-                "signonly": {"status": st_s.name, "reason": r_s.name},
-            },
+            "expected": expected,
         })
 
 
 def build(policy, n_fuzz: int, seed: int) -> Corpus:
-    c = Corpus(policy)
+    c = Corpus(policy, seed)
     A, B, C = policy.allowlist[:3]
     X = addr("attacker-X")
     base = enc.Tx1559(
@@ -266,8 +271,8 @@ def main() -> None:
     from collections import Counter
 
     cats = Counter(x["category"] for x in corpus.cases)
-    outs = Counter((x["category"], x["expected"]["policy"]["status"]) for x in corpus.cases)
-    print(f"wrote {len(corpus.cases)} cases to {a.out}")
+    outs = Counter((x["category"], x["expected"][DEFAULT_CONFIG]["status"]) for x in corpus.cases)
+    print(f"wrote {len(corpus.cases)} cases to {a.out}  (outcomes under {DEFAULT_CONFIG})")
     for cat, n in cats.items():
         detail = ", ".join(f"{st}={k}" for (cc, st), k in sorted(outs.items()) if cc == cat)
         print(f"  {cat:12s} {n:4d}   ({detail})")

@@ -22,7 +22,7 @@ draw directly on generated results (`docs/results/README.md`).
 ## 4. Design
 - Pipeline and classification order ([04](04-transaction-format.md)); why strict RLP.
 - Policy model ([05](05-policy.md)); why it is device-resident.
-- Signing-only vs policy builds as the experimental contrast.
+- Model 0 vs Model 1 (fee cap off/on) vs Model 2 as the experimental contrast; raw control as a supplement.
 
 ## 5. Implementation
 - Toolchain, library choice, build matrix ([02](02-architecture.md)).
@@ -55,7 +55,7 @@ draw directly on generated results (`docs/results/README.md`).
 ## Figures and tables checklist
 - [ ] Architecture diagram (from [02](02-architecture.md))
 - [ ] Wiring photo per board ([01](01-hardware-setup.md))
-- [ ] Table: outcomes per category, signing-only vs policy, both boards
+- [ ] Table: outcomes per category for each configuration (DevKit; S3 replication if done)
 - [ ] Figure: requests signed by category (`docs/results/signed_by_category.png`)
 - [ ] Table: per-phase median and p95 times, both boards
 - [ ] Figure: check overhead per request (`docs/results/check_overhead.png`)

@@ -1,0 +1,265 @@
+{
+  "outcomes_by_category": {
+    "permitted": {
+      "SIGNED": 38
+    },
+    "fee_risk": {
+      "SIGNED": 3
+    },
+    "disallowed": {
+      "REJECTED_POLICY": 22
+    },
+    "malformed": {
+      "MALFORMED": 41
+    },
+    "unsupported": {
+      "UNSUPPORTED": 14
+    },
+    "fuzz": {
+      "MALFORMED": 219,
+      "UNSUPPORTED": 20,
+      "SIGNED": 25,
+      "REJECTED_POLICY": 36
+    }
+  },
+  "metrics": {
+    "permitted_acceptance": {
+      "count": 38,
+      "of": 38,
+      "rate": 1.0
+    },
+    "false_rejection": {
+      "count": 0,
+      "of": 38,
+      "rate": 0.0
+    },
+    "disallowed_signed": {
+      "count": 0,
+      "of": 22,
+      "rate": 0.0
+    },
+    "fee_risk_signed": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0
+    },
+    "malformed_signed": {
+      "count": 0,
+      "of": 41,
+      "rate": 0.0
+    },
+    "unsupported_signed": {
+      "count": 0,
+      "of": 14,
+      "rate": 0.0
+    },
+    "fuzz_signed": {
+      "count": 25,
+      "of": 300,
+      "rate": 0.08333333333333333
+    },
+    "oracle_mismatches": 0,
+    "verification_failures": 0,
+    "transport_errors": 0
+  },
+  "timing_by_category": {
+    "disallowed": {
+      "parse": {
+        "median_us": 57,
+        "p95_us": 65,
+        "max_us": 76,
+        "n": 110
+      },
+      "policy": {
+        "median_us": 18,
+        "p95_us": 20,
+        "max_us": 26,
+        "n": 110
+      },
+      "hash": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 110
+      },
+      "sign": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 110
+      },
+      "total": {
+        "median_us": 74,
+        "p95_us": 84,
+        "max_us": 101,
+        "n": 110
+      }
+    },
+    "fee_risk": {
+      "parse": {
+        "median_us": 89,
+        "p95_us": 105,
+        "max_us": 105,
+        "n": 15
+      },
+      "policy": {
+        "median_us": 39,
+        "p95_us": 43,
+        "max_us": 43,
+        "n": 15
+      },
+      "hash": {
+        "median_us": 143,
+        "p95_us": 157,
+        "max_us": 158,
+        "n": 15
+      },
+      "sign": {
+        "median_us": 25081,
+        "p95_us": 25258,
+        "max_us": 25322,
+        "n": 15
+      },
+      "total": {
+        "median_us": 25353,
+        "p95_us": 25556,
+        "max_us": 25614,
+        "n": 15
+      }
+    },
+    "fuzz": {
+      "parse": {
+        "median_us": 25,
+        "p95_us": 76,
+        "max_us": 85,
+        "n": 1500
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 43,
+        "max_us": 53,
+        "n": 1500
+      },
+      "hash": {
+        "median_us": 0,
+        "p95_us": 142,
+        "max_us": 186,
+        "n": 1500
+      },
+      "sign": {
+        "median_us": 0,
+        "p95_us": 25164,
+        "max_us": 25631,
+        "n": 1500
+      },
+      "total": {
+        "median_us": 25,
+        "p95_us": 25429,
+        "max_us": 25881,
+        "n": 1500
+      }
+    },
+    "malformed": {
+      "parse": {
+        "median_us": 37,
+        "p95_us": 52,
+        "max_us": 57,
+        "n": 205
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 205
+      },
+      "hash": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 205
+      },
+      "sign": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 205
+      },
+      "total": {
+        "median_us": 37,
+        "p95_us": 52,
+        "max_us": 57,
+        "n": 205
+      }
+    },
+    "permitted": {
+      "parse": {
+        "median_us": 77,
+        "p95_us": 85,
+        "max_us": 106,
+        "n": 190
+      },
+      "policy": {
+        "median_us": 43,
+        "p95_us": 48,
+        "max_us": 52,
+        "n": 190
+      },
+      "hash": {
+        "median_us": 143,
+        "p95_us": 154,
+        "max_us": 158,
+        "n": 190
+      },
+      "sign": {
+        "median_us": 25122,
+        "p95_us": 25317,
+        "max_us": 25623,
+        "n": 190
+      },
+      "total": {
+        "median_us": 25392,
+        "p95_us": 25589,
+        "max_us": 25901,
+        "n": 190
+      }
+    },
+    "unsupported": {
+      "parse": {
+        "median_us": 44,
+        "p95_us": 53,
+        "max_us": 59,
+        "n": 70
+      },
+      "policy": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 70
+      },
+      "hash": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 70
+      },
+      "sign": {
+        "median_us": 0,
+        "p95_us": 0,
+        "max_us": 0,
+        "n": 70
+      },
+      "total": {
+        "median_us": 44,
+        "p95_us": 53,
+        "max_us": 59,
+        "n": 70
+      }
+    }
+  },
+  "stack_peak_max": 1680,
+  "config": "m1_nofee",
+  "board": "esp32-devkit-v1",
+  "env": "esp32_m1_nofee",
+  "cases": 418,
+  "repeat": 5
+}
